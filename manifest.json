@@ -1,0 +1,14 @@
+{
+  "name": "教節・聖華誕顯應日查詢（司儀專用）",
+  "short_name": "聖華誕查詢",
+  "description": "農曆與國曆雙向對應查詢教節、上聖高真聖誕、華誕、顯應日與司儀儀軌。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#8B1E1E",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

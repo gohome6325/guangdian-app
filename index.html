@@ -1,0 +1,3230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>教節・上聖高真聖華誕顯應日查詢（農國曆雙向對應｜司儀專用）</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#8B1E1E">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="聖華誕查詢">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF6F0',
+            paperDark: '#F2EAE0',
+            vermilion: '#8C2D19',
+            vermilionLight: '#A83B24',
+            vermilionBg: '#FDF3F0',
+            indigoDeep: '#1E3A5F',
+            indigoLight: '#2B5284',
+            indigoBg: '#EFF5FB',
+            bronze: '#B5892E',
+            bronzeLight: '#D4AF5A',
+            bronzeBg: '#FBF7EC',
+            ink: '#2C241E',
+            inkMuted: '#6B5D53',
+            borderWarm: '#E6DDD0'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2C241E;
+      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .paper-texture {
+      background-image: radial-gradient(rgba(181, 137, 46, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* 司儀大字提詞模式 */
+    body.teleprompter-mode {
+      background-color: #FFFDF9;
+    }
+    body.teleprompter-mode .tp-hide {
+      display: none !important;
+    }
+    body.teleprompter-mode .tp-title {
+      font-size: 1.55rem !important;
+      line-height: 2.2rem !important;
+    }
+    body.teleprompter-mode .tp-text {
+      font-size: 1.38rem !important;
+      line-height: 2.2rem !important;
+      color: #14100D !important;
+      font-weight: 500;
+    }
+    body.teleprompter-mode .tp-page {
+      font-size: 1.32rem !important;
+      padding: 0.2rem 0.55rem !important;
+    }
+    body.teleprompter-mode .tp-badge {
+      font-size: 1.05rem !important;
+      padding: 0.3rem 0.8rem !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="paper-texture min-h-screen flex flex-col pb-20 sm:pb-8">
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-30 bg-vermilion text-paper shadow-md border-b-2 border-bronze">
+    <div class="max-w-4xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-bronze/25 border border-bronzeLight/60 flex items-center justify-center shrink-0">
+          <span class="font-serif font-bold text-bronzeLight text-lg leading-none">禮</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif font-bold text-sm sm:text-lg tracking-wide truncate">教節・聖華誕顯應日查詢</h1>
+          <p class="text-[11px] sm:text-xs text-paper/80 truncate">農國曆雙向完全對應版｜司儀專用</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- 安裝 App 按鈕（已安裝為獨立 App 時自動隱藏） -->
+        <button
+          id="btnInstallPwa"
+          type="button"
+          onclick="handleInstallPwaClick()"
+          class="tp-hide flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all active:scale-95 bg-bronzeLight/90 border-bronzeLight text-ink hover:bg-bronzeLight shadow-xs"
+          title="安裝到手機桌面，離線也能使用"
+        >
+          <span>📲</span>
+          <span>安裝App</span>
+        </button>
+
+        <!-- 全文檢索按鈕 -->
+        <button
+          id="btnToggleSearch"
+          type="button"
+          onclick="toggleGlobalSearch()"
+          class="flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all active:scale-95 bg-paper/10 border-paper/30 text-paper hover:bg-paper/20"
+          title="全文檢索農曆與國曆聖號、經本"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span class="hidden xs:inline">檢索</span>
+        </button>
+
+        <!-- 司儀大字提詞模式開關 -->
+        <button
+          id="btnTeleprompter"
+          type="button"
+          onclick="toggleTeleprompter()"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all active:scale-95 bg-paper/10 border-paper/30 text-paper hover:bg-paper/20"
+          title="切換司儀大字提詞模式"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10m-7 6h7m4-6l2 2m0 0l2-2m-2 2V8" />
+          </svg>
+          <span id="tpBtnLabel">大字提詞</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 電腦版 5 大分頁籤 -->
+    <div class="tp-hide hidden sm:block bg-vermilionLight/40 border-t border-paper/10">
+      <div class="max-w-4xl mx-auto px-4 flex gap-1.5 py-1.5">
+        <button onclick="switchTab('today')" data-tab="today" class="tab-btn-desktop flex-1 py-2 px-2 rounded-lg text-sm font-medium transition-all">今日 / 雙向直查</button>
+        <button onclick="switchTab('calendar')" data-tab="calendar" class="tab-btn-desktop flex-1 py-2 px-2 rounded-lg text-sm font-medium transition-all">雙曆對照月曆</button>
+        <button onclick="switchTab('upcoming')" data-tab="upcoming" class="tab-btn-desktop flex-1 py-2 px-2 rounded-lg text-sm font-medium transition-all">近期預告</button>
+        <button onclick="switchTab('lunarTable')" data-tab="lunarTable" class="tab-btn-desktop flex-1 py-2 px-2 rounded-lg text-sm font-medium transition-all">農曆總表</button>
+        <button onclick="switchTab('solarTable')" data-tab="solarTable" class="tab-btn-desktop flex-1 py-2 px-2 rounded-lg text-sm font-medium transition-all">國曆總表</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 全文檢索展開面板 ==================== -->
+  <div id="globalSearchPanel" class="hidden bg-white border-b-2 border-bronze shadow-md z-20">
+    <div class="max-w-4xl mx-auto px-3.5 sm:px-4 py-3.5 space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 min-w-[200px]">
+          <svg class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="text"
+            id="globalSearchInput"
+            oninput="renderGlobalSearch()"
+            placeholder="輸入關鍵字（如：文昌、彌勒、冬至、中山、寶誥、第四十五頁、大同節）"
+            class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-paper border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-vermilion/30 focus:border-vermilion"
+          />
+          <button
+            id="btnClearGlobalSearch"
+            onclick="clearGlobalSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-inkMuted hover:text-vermilion p-1 text-xs font-bold"
+          >✕</button>
+        </div>
+        <select
+          id="searchYearSelect"
+          onchange="renderGlobalSearch()"
+          class="py-2.5 px-3 rounded-xl bg-paper border border-borderWarm text-sm font-bold text-vermilion focus:outline-none"
+          aria-label="檢索對照年份"
+        ></select>
+        <button
+          onclick="toggleGlobalSearch(false)"
+          class="px-3 py-2.5 rounded-xl bg-paperDark text-inkMuted text-xs sm:text-sm font-bold hover:text-ink"
+        >關閉</button>
+      </div>
+      <div id="globalSearchSummary" class="text-xs text-inkMuted"></div>
+      <div id="globalSearchResults" class="max-h-80 overflow-y-auto space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 主要內容容器 ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-3.5 sm:px-4 pt-4 pb-6 space-y-4">
+
+    <!-- ==================== 分頁 1：今日 / 雙向直查 ==================== -->
+    <section id="tab-today" class="space-y-4 animate-fade-in">
+
+      <!-- 日期資訊主卡片 -->
+      <div class="bg-white rounded-2xl shadow-sm border border-borderWarm overflow-hidden">
+        <!-- 農曆與國曆雙軌標題區 -->
+        <div class="bg-gradient-to-br from-vermilionBg via-white to-indigoBg/60 p-4 sm:p-5 border-b border-borderWarm">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="badgeToday" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-vermilion text-white">今天</span>
+                <span id="badgeDualCelebration" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-gradient-to-r from-vermilion to-indigoDeep text-white shadow-xs">✨ 農國曆雙慶同日</span>
+                <span id="gregorianDisplay" class="text-sm sm:text-base font-bold text-indigoDeep">載入中...</span>
+              </div>
+              <div class="flex items-baseline flex-wrap gap-2">
+                <span id="lunarGanzhi" class="font-serif text-base sm:text-lg font-bold text-bronze"></span>
+                <h2 id="lunarDisplay" class="font-serif text-2xl sm:text-3xl font-black text-vermilion tracking-wide">農曆載入中...</h2>
+                <span id="lunarMonthSizeBadge" class="text-xs px-2 py-0.5 rounded-md bg-paperDark text-inkMuted font-medium"></span>
+              </div>
+            </div>
+
+            <button
+              onclick="goToToday()"
+              class="tp-hide px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-vermilion text-white shadow-sm hover:bg-vermilionLight active:scale-95 transition-all"
+            >
+              回到今天
+            </button>
+          </div>
+
+          <!-- 閏月提示 -->
+          <div id="leapMonthBanner" class="hidden mt-3 px-3 py-2 rounded-xl bg-bronzeBg border border-bronze/40 text-xs sm:text-sm text-ink flex items-start gap-2">
+            <span class="text-bronze font-bold shrink-0">※ 閏月提示：</span>
+            <span>本日適逢農曆閏月，系統同時呈現該月份聖華誕儀軌供司儀參考。</span>
+          </div>
+
+          <!-- 小月選三十提示 -->
+          <div id="lunar30FallbackBanner" class="hidden mt-3 px-3 py-2 rounded-xl bg-amber-50 border border-amber-400 text-xs sm:text-sm text-amber-950 font-medium flex items-start gap-2">
+            <span class="text-amber-700 font-bold shrink-0">※ 小月提醒：</span>
+            <span id="lunar30FallbackText"></span>
+          </div>
+        </div>
+
+        <!-- 雙向日期選擇器面板（國曆 ⇄ 農曆 即時聯動） -->
+        <div class="tp-hide p-3.5 sm:p-4 bg-paper/60 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- 左：國曆選擇器 -->
+          <div class="bg-white rounded-xl p-3 border border-indigoDeep/20 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-indigoDeep flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigoDeep"></span>
+                國曆日期（陽曆）
+              </span>
+              <span class="text-[11px] text-inkMuted">選擇後自動同步農曆</span>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <button
+                onclick="shiftDate(-1)"
+                class="col-span-3 py-2 rounded-lg bg-indigoBg/60 border border-indigoDeep/20 text-indigoDeep font-bold text-xs sm:text-sm hover:bg-indigoBg active:scale-95 transition-all"
+              >‹ 前一天</button>
+              <input
+                type="date"
+                id="gregorianPicker"
+                min="2020-01-01"
+                max="2035-12-31"
+                onchange="onGregorianPickerChange(this.value)"
+                class="col-span-6 py-2 px-2 rounded-lg bg-white border border-indigoDeep/30 text-indigoDeep font-bold text-xs sm:text-sm text-center focus:outline-none focus:ring-2 focus:ring-indigoDeep/25"
+                aria-label="選擇國曆日期"
+              />
+              <button
+                onclick="shiftDate(1)"
+                class="col-span-3 py-2 rounded-lg bg-indigoBg/60 border border-indigoDeep/20 text-indigoDeep font-bold text-xs sm:text-sm hover:bg-indigoBg active:scale-95 transition-all"
+              >後一天 ›</button>
+            </div>
+          </div>
+
+          <!-- 右：農曆選擇器 -->
+          <div class="bg-white rounded-xl p-3 border border-vermilion/20 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-vermilion flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+                農曆直查（反查國曆）
+              </span>
+              <span class="text-[11px] text-inkMuted">自動偵測閏月並聯動國曆</span>
+            </div>
+            <div class="grid grid-cols-12 gap-1.5">
+              <select
+                id="lunarYearSelect"
+                onchange="onLunarYearSelectChange()"
+                class="col-span-4 py-2 px-1.5 rounded-lg bg-vermilionBg/40 border border-vermilion/25 text-xs sm:text-sm font-bold text-vermilion focus:outline-none"
+                aria-label="選擇農曆年份"
+              ></select>
+              <select
+                id="lunarMonthSelect"
+                onchange="onLunarSelectChange()"
+                class="col-span-4 py-2 px-1.5 rounded-lg bg-vermilionBg/40 border border-vermilion/25 text-xs sm:text-sm font-bold text-vermilion focus:outline-none"
+                aria-label="選擇農曆月份"
+              ></select>
+              <select
+                id="lunarDaySelect"
+                onchange="onLunarSelectChange()"
+                class="col-span-4 py-2 px-1.5 rounded-lg bg-vermilionBg/40 border border-vermilion/25 text-xs sm:text-sm font-bold text-vermilion focus:outline-none"
+                aria-label="選擇農曆日期"
+              ></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 當日儀軌操作工具列 -->
+      <div id="ritualToolbar" class="hidden flex items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-vermilion"></span>
+          <h3 class="font-serif font-bold text-base sm:text-lg text-ink">當日司儀儀軌</h3>
+        </div>
+        <button
+          onclick="copyCurrentScript()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-bronzeBg border border-bronze/40 text-vermilion font-bold text-xs sm:text-sm hover:bg-bronze/20 active:scale-95 transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>複製當日完整司儀稿</span>
+        </button>
+      </div>
+
+      <!-- 當日儀軌內容顯示區（分區呈現國曆與農曆） -->
+      <div id="todayRitualContainer" class="space-y-4"></div>
+
+      <!-- 農曆小月（廿九日無三十）溫馨提示與三十日儀軌 -->
+      <div id="smallMonthContainer" class="hidden space-y-3 pt-1"></div>
+    </section>
+
+    <!-- ==================== 分頁 2：雙曆對照月曆 ==================== -->
+    <section id="tab-calendar" class="hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl p-3.5 sm:p-5 border border-borderWarm shadow-sm space-y-4">
+        <!-- 月曆頂部控制列 -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="shiftCalendarMonth(-1)" class="w-9 h-9 rounded-xl bg-paper border border-borderWarm text-ink font-bold hover:border-vermilion/50 active:scale-95">‹</button>
+            <h2 id="calendarHeaderLabel" class="font-serif text-lg sm:text-xl font-black text-vermilion px-2">2026 年 12 月</h2>
+            <button onclick="shiftCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-paper border border-borderWarm text-ink font-bold hover:border-vermilion/50 active:scale-95">›</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="goToCurrentCalendarMonth()" class="px-3 py-1.5 rounded-xl bg-vermilionBg border border-vermilion/30 text-vermilion text-xs font-bold hover:bg-vermilion hover:text-white transition-all">回本月</button>
+          </div>
+        </div>
+
+        <!-- 圖例說明 -->
+        <div class="flex flex-wrap items-center gap-3 text-xs text-inkMuted bg-paper/70 px-3 py-2 rounded-xl border border-borderWarm/70">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-vermilion"></span>農曆教節／聖華誕</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigoDeep"></span>國曆教節／壽誕</span>
+          <span class="flex items-center gap-1.5"><span class="text-purple-700 font-bold">✦</span>農國曆雙慶同日</span>
+        </div>
+
+        <!-- 星期標題列 -->
+        <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-inkMuted">
+          <div class="py-1 text-vermilion">日</div>
+          <div class="py-1">一</div>
+          <div class="py-1">二</div>
+          <div class="py-1">三</div>
+          <div class="py-1">四</div>
+          <div class="py-1">五</div>
+          <div class="py-1 text-indigoDeep">六</div>
+        </div>
+
+        <!-- 月曆格子 -->
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+      </div>
+
+      <!-- 月曆下方即時展開選中日期的儀軌 -->
+      <div id="calendarSelectedDetail" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== 分頁 3：近期預告（14天 / 30天可切換） ==================== -->
+    <section id="tab-upcoming" class="hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-borderWarm shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-vermilion">近期教節與聖華誕預告</h2>
+            <p class="text-xs sm:text-sm text-inkMuted mt-0.5">同時掃描農曆與國曆慶典，點擊任一項目即跳轉完整司儀稿。</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-paper p-1 border border-borderWarm">
+            <button id="btnUpcoming14" onclick="setUpcomingDays(14)" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all">14 天</button>
+            <button id="btnUpcoming30" onclick="setUpcomingDays(30)" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all">30 天</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="upcomingList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== 分頁 4：農曆總表（含國曆對應） ==================== -->
+    <section id="tab-lunarTable" class="hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-borderWarm shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-vermilion">農曆全年度聖華誕總表（含國曆對應）</h2>
+            <p class="text-xs sm:text-sm text-inkMuted mt-0.5">每一列自動換算該年份對應之國曆日期、星期與同日國曆慶典。</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-paper px-2.5 py-1.5 rounded-xl border border-borderWarm">
+            <span class="text-xs font-bold text-inkMuted">年份：</span>
+            <select
+              id="lunarTableYearSelect"
+              onchange="onLunarTableYearChange(this.value)"
+              class="bg-transparent font-serif font-bold text-vermilion text-sm sm:text-base focus:outline-none"
+              aria-label="農曆總表對照年份"
+            ></select>
+          </div>
+        </div>
+
+        <!-- 月份篩選列 -->
+        <div id="monthFilterBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <div id="lunarTableSummary" class="text-xs sm:text-sm text-inkMuted px-1"></div>
+      <div id="lunarTableList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== 分頁 5：國曆總表（含農曆對應） ==================== -->
+    <section id="tab-solarTable" class="hidden space-y-4 animate-fade-in">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-borderWarm shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-indigoDeep">陽曆（國曆）月份仙佛壽誕日表（含農曆對應）</h2>
+            <p class="text-xs sm:text-sm text-inkMuted mt-0.5">自動精算「五月第二週日」與「冬至日（※※）」，並同步對應當年度農曆日期。</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-paper px-2.5 py-1.5 rounded-xl border border-borderWarm">
+            <span class="text-xs font-bold text-inkMuted">年份：</span>
+            <select
+              id="solarTableYearSelect"
+              onchange="onSolarTableYearChange(this.value)"
+              class="bg-transparent font-serif font-bold text-indigoDeep text-sm sm:text-base focus:outline-none"
+              aria-label="國曆總表對照年份"
+            ></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="solarTableList" class="space-y-3"></div>
+
+      <!-- 原文件底部備註 -->
+      <div class="px-4 py-3 rounded-2xl bg-amber-50 border-2 border-amber-400 text-sm font-bold text-amber-950 flex items-start gap-2 shadow-xs">
+        <span class="shrink-0 text-amber-700">◎</span>
+        <span>擔任當日（國曆）司儀同奮請注意 ※※ 的部份（冬至日：御清聖尊華誕）。</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 手機版底部導覽列 ==================== -->
+  <nav class="tp-hide sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur border-t border-borderWarm shadow-[0_-2px_10px_rgba(44,36,30,0.06)]">
+    <div class="grid grid-cols-5 h-16">
+      <button onclick="switchTab('today')" data-tab="today" class="tab-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span>雙向直查</span>
+      </button>
+      <button onclick="switchTab('calendar')" data-tab="calendar" class="tab-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span>對照月曆</span>
+      </button>
+      <button onclick="switchTab('upcoming')" data-tab="upcoming" class="tab-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>近期預告</span>
+      </button>
+      <button onclick="switchTab('lunarTable')" data-tab="lunarTable" class="tab-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>農曆總表</span>
+      </button>
+      <button onclick="switchTab('solarTable')" data-tab="solarTable" class="tab-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        <span>國曆總表</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 輕量訊息提示框 (Toast，取代 alert) -->
+  <div id="toast" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div class="bg-ink text-paper px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 border border-bronze/50">
+      <span class="text-bronzeLight">✓</span>
+      <span id="toastMessage">已複製到剪貼簿</span>
+    </div>
+  </div>
+
+  <!-- 加入手機桌面教學視窗（iPhone Safari 或不支援一鍵安裝時顯示） -->
+  <div id="pwaInstallModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closePwaInstallModal(event)">
+    <div class="bg-white rounded-2xl max-w-md w-full border-2 border-bronze shadow-2xl overflow-hidden animate-fade-in" onclick="event.stopPropagation()">
+      <div class="bg-vermilion text-paper px-5 py-3.5 flex items-center justify-between border-b border-bronze">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">📲</span>
+          <h3 class="font-serif font-bold text-base sm:text-lg tracking-wide">加入手機桌面（免費安裝 App）</h3>
+        </div>
+        <button type="button" onclick="closePwaInstallModal()" class="w-8 h-8 rounded-lg bg-paper/15 hover:bg-paper/25 flex items-center justify-center text-sm font-bold" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-4 text-sm text-ink">
+        <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+          將本工具加入手機主畫面後，桌面會出現專屬圖示，點開即為全螢幕 App 介面，且支援離線查詢。
+        </p>
+
+        <!-- Android 步驟 -->
+        <div class="bg-indigoBg/70 rounded-xl p-3.5 border border-indigoDeep/20 space-y-2">
+          <div class="font-bold text-indigoDeep flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-indigoDeep text-white text-xs">Android</span>
+            <span>Chrome 瀏覽器安裝步驟</span>
+          </div>
+          <ol class="space-y-1.5 text-xs sm:text-sm text-ink list-decimal list-inside leading-relaxed">
+            <li>使用 <strong>Chrome</strong> 開啟本網頁。</li>
+            <li>點擊畫面右上角的 <strong>「⋮」</strong> 選單按鈕。</li>
+            <li>選擇 <strong>「安裝應用程式」</strong> 或 <strong>「加到主畫面」</strong>，按下安裝即可。</li>
+          </ol>
+        </div>
+
+        <!-- iPhone 步驟 -->
+        <div class="bg-vermilionBg/80 rounded-xl p-3.5 border border-vermilion/25 space-y-2">
+          <div class="font-bold text-vermilion flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-vermilion text-white text-xs">iPhone</span>
+            <span>Safari 瀏覽器安裝步驟</span>
+          </div>
+          <ol class="space-y-1.5 text-xs sm:text-sm text-ink list-decimal list-inside leading-relaxed">
+            <li>使用 <strong>Safari</strong> 開啟本網頁。</li>
+            <li>點擊底部工具列正中央的 <strong>「分享」</strong> 圖示（方框向上箭頭）。</li>
+            <li>往下滑動選單，點擊 <strong>「加入主畫面」</strong> → 右上角 <strong>「新增」</strong> 即可。</li>
+          </ol>
+        </div>
+
+        <button
+          type="button"
+          onclick="closePwaInstallModal()"
+          class="w-full py-2.5 rounded-xl bg-vermilion text-white font-bold text-sm hover:bg-vermilionLight active:scale-95 transition-all"
+        >
+          我知道了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 常數與農曆文字對照表
+    // =========================================================================
+    const LUNAR_MONTH_NAMES = [
+      '', '正月', '二月', '三月', '四月', '五月', '六月',
+      '七月', '八月', '九月', '十月', '十一月', '十二月'
+    ];
+
+    const LUNAR_DAY_NAMES = [
+      '', '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+      '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+      '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'
+    ];
+
+    const WEEKDAY_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
+
+    // =========================================================================
+    // 2. 精準國農曆雙向換算引擎（鎖定 Asia/Taipei 正午 12:00:00）
+    // =========================================================================
+
+    const taipeiDateFormatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    });
+
+    const zhLunarFormatter = new Intl.DateTimeFormat('zh-TW-u-ca-chinese', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric'
+    });
+
+    const enLunarFormatter = new Intl.DateTimeFormat('en-u-ca-chinese', {
+      timeZone: 'Asia/Taipei',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric'
+    });
+
+    /**
+     * 取得台灣時區 (Asia/Taipei) 今天的 YYYY-MM-DD
+     */
+    function getTaipeiTodayISO() {
+      try {
+        const parts = taipeiDateFormatter.formatToParts(new Date());
+        const y = parts.find(p => p.type === 'year').value;
+        const m = parts.find(p => p.type === 'month').value;
+        const d = parts.find(p => p.type === 'day').value;
+        return `${y}-${m}-${d}`;
+      } catch (e) {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+    }
+
+    /**
+     * 轉為台灣正午 12:00:00 Date 物件（徹底避免跨日誤差）
+     */
+    function toTaipeiNoonDate(isoDateStr) {
+      return new Date(`${isoDateStr}T12:00:00+08:00`);
+    }
+
+    /**
+     * 將 YYYY-MM-DD 加減天數
+     */
+    function addDaysISO(isoDateStr, deltaDays) {
+      const noon = toTaipeiNoonDate(isoDateStr);
+      noon.setUTCDate(noon.getUTCDate() + deltaDays);
+      const parts = taipeiDateFormatter.formatToParts(noon);
+      const y = parts.find(p => p.type === 'year').value;
+      const m = parts.find(p => p.type === 'month').value;
+      const d = parts.find(p => p.type === 'day').value;
+      return `${y}-${m}-${d}`;
+    }
+
+    /**
+     * 解析中文字或數字農曆月份
+     */
+    function parseChineseMonthName(str) {
+      const clean = String(str).replace(/閏|闰|bis|月/gi, '').trim();
+      const map = {
+        '正': 1, '一': 1, '1': 1,
+        '二': 2, '2': 2,
+        '三': 3, '3': 3,
+        '四': 4, '4': 4,
+        '五': 5, '5': 5,
+        '六': 6, '6': 6,
+        '七': 7, '7': 7,
+        '八': 8, '8': 8,
+        '九': 9, '9': 9,
+        '十': 10, '10': 10,
+        '冬': 11, '十一': 11, '11': 11,
+        '臘': 12, '腊': 12, '十二': 12, '12': 12
+      };
+      return map[clean] || parseInt(clean, 10) || 1;
+    }
+
+    /**
+     * 單日底層換算：國曆 YYYY-MM-DD -> 農曆結構
+     */
+    function rawSolarToLunar(isoDateStr) {
+      const noonDate = toTaipeiNoonDate(isoDateStr);
+      let lunarMonth = 1;
+      let lunarDay = 1;
+      let isLeap = false;
+      let ganzhiYear = '';
+      let relatedYear = parseInt(isoDateStr.split('-')[0], 10);
+
+      try {
+        const zhParts = zhLunarFormatter.formatToParts(noonDate);
+        const enParts = enLunarFormatter.formatToParts(noonDate);
+
+        const zhMonthPart = zhParts.find(p => p.type === 'month')?.value || '';
+        const enMonthPart = enParts.find(p => p.type === 'month')?.value || '';
+        const zhDayPart = zhParts.find(p => p.type === 'day')?.value || '';
+        const enDayPart = enParts.find(p => p.type === 'day')?.value || '';
+
+        if (/閏|闰/.test(zhMonthPart) || /bis/i.test(enMonthPart)) {
+          isLeap = true;
+        }
+
+        const enMNum = parseInt(enMonthPart.replace(/[^\d]/g, ''), 10);
+        if (!isNaN(enMNum) && enMNum >= 1 && enMNum <= 12) {
+          lunarMonth = enMNum;
+        } else {
+          lunarMonth = parseChineseMonthName(zhMonthPart);
+        }
+
+        const dNum = parseInt((enDayPart || zhDayPart).replace(/[^\d]/g, ''), 10);
+        if (!isNaN(dNum) && dNum >= 1 && dNum <= 30) {
+          lunarDay = dNum;
+        }
+
+        const zhYearName = zhParts.find(p => p.type === 'yearName' || p.type === 'year')?.value || '';
+        const gzMatch = zhYearName.match(/[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]/);
+        ganzhiYear = gzMatch ? `${gzMatch[0]}年` : zhYearName;
+
+        const relPart = zhParts.find(p => p.type === 'relatedYear')?.value || enParts.find(p => p.type === 'relatedYear')?.value;
+        if (relPart && !isNaN(parseInt(relPart, 10))) {
+          relatedYear = parseInt(relPart, 10);
+        } else {
+          // 若農曆為 11 或 12 月但國曆在 1-2 月，代表屬於前一農曆年
+          const [gy, gm] = isoDateStr.split('-').map(Number);
+          relatedYear = (gm <= 2 && lunarMonth >= 11) ? gy - 1 : gy;
+        }
+      } catch (err) {
+        console.error('農曆換算異常:', err);
+      }
+
+      const [gYear, gMonth, gDay] = isoDateStr.split('-').map(Number);
+      const weekday = WEEKDAY_NAMES[noonDate.getUTCDay()];
+
+      return {
+        iso: isoDateStr,
+        gYear,
+        gMonth,
+        gDay,
+        weekday,
+        lunarYear: relatedYear,
+        ganzhiYear,
+        lunarMonth,
+        lunarDay,
+        isLeap,
+        lunarMonthName: (isLeap ? '閏' : '') + LUNAR_MONTH_NAMES[lunarMonth],
+        lunarDayName: LUNAR_DAY_NAMES[lunarDay],
+        fullLunarText: `${ganzhiYear ? ganzhiYear + ' ' : ''}${isLeap ? '閏' : ''}${LUNAR_MONTH_NAMES[lunarMonth]}${LUNAR_DAY_NAMES[lunarDay]}`
+      };
+    }
+
+    // =========================================================================
+    // 2.2 年度雙向對照表快取引擎：buildYearCalendarMap(year)
+    // =========================================================================
+    const yearMapCache = {};
+
+    /**
+     * 建立指定農曆年（與其對應西元年範圍）的雙向對照索引
+     * 掃描範圍：year-01-01 至 (year+1)-02-28，確保完整涵蓋整個西元年與整個農曆年（正月初一～十二月廿九/三十）
+     */
+    function buildYearCalendarMap(year) {
+      if (yearMapCache[year]) return yearMapCache[year];
+
+      const solarIndex = {};   // 'YYYY-MM-DD' -> lunarInfo (含 isSmallMonth)
+      const lunarIndex = {};   // `${month}-${day}-${isLeap?1:0}` -> 'YYYY-MM-DD' (屬於該 lunarYear)
+      const monthLength = {};  // `${month}-${isLeap?1:0}` -> 29 or 30
+      let leapMonth = 0;       // 該農曆年若有閏月，記錄 1-12，否則 0
+      let ganzhiYear = '';
+
+      const startISO = `${year}-01-01`;
+      const endISO = `${year + 1}-02-28`;
+
+      let curISO = startISO;
+      const dayList = [];
+      while (curISO <= endISO) {
+        const info = rawSolarToLunar(curISO);
+        dayList.push(info);
+        curISO = addDaysISO(curISO, 1);
+      }
+
+      for (let i = 0; i < dayList.length; i++) {
+        const info = dayList[i];
+        const nextInfo = dayList[i + 1];
+
+        // 判斷該農曆月是否為小月（29天）
+        if (info.lunarDay === 29 && nextInfo && nextInfo.lunarDay === 1) {
+          info.isMonthSmall = true;
+        } else if (info.lunarDay === 30) {
+          info.isMonthSmall = false;
+        }
+
+        solarIndex[info.iso] = info;
+
+        if (info.lunarYear === year) {
+          if (!ganzhiYear && info.ganzhiYear) ganzhiYear = info.ganzhiYear;
+          if (info.isLeap) leapMonth = info.lunarMonth;
+
+          const lKey = `${info.lunarMonth}-${info.lunarDay}-${info.isLeap ? 1 : 0}`;
+          lunarIndex[lKey] = info.iso;
+
+          const mKey = `${info.lunarMonth}-${info.isLeap ? 1 : 0}`;
+          if (!monthLength[mKey] || info.lunarDay > monthLength[mKey]) {
+            monthLength[mKey] = info.lunarDay;
+          }
+        }
+      }
+
+      // 回填每一天所屬農曆月的總天數（29 或 30）
+      for (const iso in solarIndex) {
+        const info = solarIndex[iso];
+        if (info.lunarYear === year) {
+          const mKey = `${info.lunarMonth}-${info.isLeap ? 1 : 0}`;
+          info.monthDays = monthLength[mKey] || 30;
+          info.isSmallMonth = info.monthDays === 29;
+        }
+      }
+
+      const result = {
+        year,
+        ganzhiYear,
+        leapMonth,
+        solarIndex,
+        lunarIndex,
+        monthLength
+      };
+      yearMapCache[year] = result;
+      return result;
+    }
+
+    /**
+     * 國曆轉農曆（透過年度快取，含該月大小月資訊）
+     */
+    function solarToLunar(isoDateStr) {
+      const gYear = parseInt(isoDateStr.split('-')[0], 10);
+      const map = buildYearCalendarMap(gYear);
+      let info = map.solarIndex[isoDateStr];
+      if (!info) {
+        info = rawSolarToLunar(isoDateStr);
+      }
+      // 若該日屬於前一個農曆年（例如國曆1月對應去年農曆12月），從去年快取補齊大小月資訊
+      if (info.lunarYear !== gYear) {
+        const prevMap = buildYearCalendarMap(info.lunarYear);
+        const exact = prevMap.solarIndex[isoDateStr];
+        if (exact) return exact;
+      }
+      return info;
+    }
+
+    /**
+     * 農曆反查國曆：回傳 { iso, isSmallMonthFallback, actualDay }
+     */
+    function lunarToSolar(lunarYear, lunarMonth, lunarDay, isLeap = false) {
+      const map = buildYearCalendarMap(lunarYear);
+      const mKey = `${lunarMonth}-${isLeap ? 1 : 0}`;
+      const maxDays = map.monthLength[mKey] || 29;
+      const exactKey = `${lunarMonth}-${lunarDay}-${isLeap ? 1 : 0}`;
+
+      if (map.lunarIndex[exactKey]) {
+        return {
+          iso: map.lunarIndex[exactKey],
+          isSmallMonthFallback: false,
+          actualDay: lunarDay,
+          monthDays: maxDays
+        };
+      }
+
+      // 若查詢三十日但該農曆月為小月（29天），自動回退對應至廿九日並標記提醒
+      if (lunarDay === 30 && maxDays === 29) {
+        const fallbackKey = `${lunarMonth}-29-${isLeap ? 1 : 0}`;
+        return {
+          iso: map.lunarIndex[fallbackKey] || null,
+          isSmallMonthFallback: true,
+          actualDay: 29,
+          monthDays: 29
+        };
+      }
+
+      return { iso: null, isSmallMonthFallback: false, actualDay: lunarDay, monthDays: maxDays };
+    }
+
+    // =========================================================================
+    // 2.5 國曆動態節日與冬至天文演算法（Jean Meeus 太陽黃經 270°）
+    // =========================================================================
+
+    function getMothersDayDate(year) {
+      const may1 = toTaipeiNoonDate(`${year}-05-01`);
+      const dow = may1.getUTCDay();
+      const day = 8 + ((7 - dow) % 7);
+      return {
+        year,
+        month: 5,
+        day,
+        iso: `${year}-05-${String(day).padStart(2, '0')}`
+      };
+    }
+
+    function getWinterSolsticeDate(year) {
+      const Y = (year - 2000) / 1000;
+      const JDE0 =
+        2451900.05952 +
+        365242.74049 * Y -
+        0.06223 * Y * Y -
+        0.00823 * Y * Y * Y +
+        0.00032 * Y * Y * Y * Y;
+
+      const T = (JDE0 - 2451545.0) / 36525.0;
+      const W = 35999.373 * T - 2.47;
+      const deg2rad = Math.PI / 180;
+      const dLambda = 1 + 0.0334 * Math.cos(W * deg2rad) + 0.0007 * Math.cos(2 * W * deg2rad);
+
+      const terms = [
+        [485, 324.96, 1934.136], [203, 337.23, 32964.467], [199, 342.08, 20.186],
+        [182, 27.85, 445267.112], [156, 73.14, 45036.886], [136, 171.52, 22518.443],
+        [77, 222.54, 65928.934], [74, 296.72, 3034.906], [70, 243.58, 9037.513],
+        [58, 119.81, 33718.147], [52, 297.17, 150.678], [50, 21.02, 2281.226]
+      ];
+      let S = 0;
+      for (const [A, B, C] of terms) {
+        S += A * Math.cos((B + C * T) * deg2rad);
+      }
+
+      const JDE = JDE0 + (0.00001 * S) / dLambda;
+      const utcMs = (JDE - 2440587.5) * 86400000 - 69000;
+      const parts = taipeiDateFormatter.formatToParts(new Date(utcMs));
+      const y = parseInt(parts.find(p => p.type === 'year').value, 10);
+      const m = parseInt(parts.find(p => p.type === 'month').value, 10);
+      const d = parseInt(parts.find(p => p.type === 'day').value, 10);
+
+      return {
+        year: y,
+        month: m,
+        day: d,
+        iso: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+      };
+    }
+
+    function getGregorianAnnualList(year) {
+      const mothersDay = getMothersDayDate(year);
+      const winterSolstice = getWinterSolsticeDate(year);
+
+      return [
+        {
+          calendar: 'gregorian',
+          type: 'solar_festival',
+          month: 5,
+          day: mothersDay.day,
+          iso: mothersDay.iso,
+          dateLabel: `國曆 5 月 ${mothersDay.day} 日（五月第二週日）`,
+          shortDate: `5/${mothersDay.day}`,
+          title: '感恩節 國際母親節（如儀式）',
+          scriptures: [],
+          salute: '依儀式舉行。'
+        },
+        {
+          calendar: 'gregorian',
+          type: 'solar_festival',
+          month: 9,
+          day: 28,
+          iso: `${year}-09-28`,
+          dateLabel: '國曆 9 月 28 日',
+          shortDate: '9/28',
+          title: '教師節（如儀式）',
+          scriptures: [],
+          salute: '依儀式舉行。'
+        },
+        {
+          calendar: 'gregorian',
+          type: 'solar_ritual',
+          month: 10,
+          day: 31,
+          iso: `${year}-10-31`,
+          dateLabel: '國曆 10 月 31 日',
+          shortDate: '10/31',
+          title: '恭祝 中正真人華誕',
+          scriptures: [],
+          salute: '恭祝 中正真人華誕，行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        },
+        {
+          calendar: 'gregorian',
+          type: 'solar_ritual',
+          month: 11,
+          day: 12,
+          iso: `${year}-11-12`,
+          dateLabel: '國曆 11 月 12 日',
+          shortDate: '11/12',
+          title: '恭祝 中山真人華誕',
+          scriptures: [
+            '恭誦 中山真人寶誥，請起《天曹應元寶誥》，請翻開 第一0七頁。'
+          ],
+          salute: '恭向 中山真人 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        },
+        {
+          calendar: 'gregorian',
+          type: 'solar_festival',
+          month: 12,
+          day: 21,
+          iso: `${year}-12-21`,
+          dateLabel: '國曆 12 月 21 日',
+          shortDate: '12/21',
+          title: '復興節（如儀式）',
+          scriptures: [],
+          salute: '依儀式舉行。'
+        },
+        {
+          calendar: 'gregorian',
+          type: 'solar_solstice',
+          month: winterSolstice.month,
+          day: winterSolstice.day,
+          iso: winterSolstice.iso,
+          dateLabel: `國曆 ${winterSolstice.month} 月 ${winterSolstice.day} 日（${year}年冬至日）`,
+          shortDate: `${winterSolstice.month}/${winterSolstice.day}`,
+          title: '※※ 冬至日：御清聖尊華誕',
+          scriptures: [
+            '恭誦 御清聖誥，請起《天曹應元寶誥》，請翻開 第四十二頁。'
+          ],
+          salute: '行四跪八叩禮；鐘鼓齊鳴九響。',
+          note: '◎ 擔任當日（國曆）司儀同奮請注意 ※※ 的部份。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        },
+        {
+          calendar: 'gregorian',
+          type: 'solar_festival',
+          month: 12,
+          day: 26,
+          iso: `${year}-12-26`,
+          dateLabel: '國曆 12 月 26 日',
+          shortDate: '12/26',
+          title: '傳道節（本師世尊證道 追思日）（如儀式）',
+          scriptures: [],
+          salute: '依儀式舉行。'
+        }
+      ].sort((a, b) => (a.month - b.month) || (a.day - b.day));
+    }
+
+    function getGregorianRitualsForDate(isoDateStr) {
+      const year = parseInt(isoDateStr.split('-')[0], 10);
+      return getGregorianAnnualList(year).filter(item => item.iso === isoDateStr);
+    }
+
+    // =========================================================================
+    // 3. 完整原始資料庫：農曆 12 個月教節、上聖高真聖華誕顯應日（202310修訂版）
+    // =========================================================================
+    const RITUAL_DB = {
+      // ==================== 正月 ====================
+      '1-1': [
+        { type: 'festival', title: '＊ 祀天節 依儀式' },
+        {
+          type: 'ritual',
+          title: '恭祝 崑崙老祖先天至誕、平劫主宰都帥、彌勒古佛、第三天懷遠天天王華誕、清涼聖母元誕',
+          scriptures: [
+            '恭誦 崑崙老祖聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一0四-一頁。',
+            '恭誦 平劫主宰都帥寶誥，請翻開 第五十四頁。',
+            '恭誦 彌勒古佛華誕寶誥，請翻開 第六十二頁。',
+            '恭誦 第三天懷遠天天王寶誥，請翻開 第一0三頁。',
+            '恭誦 清涼聖母寶誥，請翻開 第一一三頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 崑崙老祖、平劫主宰都帥、彌勒古佛、第三天懷遠天天王、清涼聖母，行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 神農教主華誕',
+          scriptures: [],
+          salute: '恭向 神農教主 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-2': [{ type: 'festival', title: '＊ 祀稷節 依儀式' }],
+      '1-3': [{ type: 'festival', title: '＊ 祀道節「春節祈福」依儀式' }],
+      '1-5': [
+        {
+          type: 'ritual',
+          title: '恭祝 無生聖宮左相天機閣首席參議太虛子先天至誕、第十三天琳聲天天王、第二天慎之天天王華誕',
+          scriptures: [
+            '恭誦 無生聖宮左相天機閣首席參議太虛子聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第三十八頁。',
+            '恭誦 第十三天琳聲天天王寶誥，請翻開 第九十八頁。',
+            '恭誦 第二天慎之天天王寶誥，請翻開 第一0四頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 無生聖宮左相天機閣首席參議太虛子、第十三天琳聲天天王、第二天慎之天天王 行七跪十四叩 祝賀禮；鐘鼓齊鳴十九響。',
+          riteBadge: '七跪十四叩・鐘鼓十九響'
+        }
+      ],
+      '1-6': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕左首相姜華誕',
+          scriptures: [
+            '恭誦 金闕左首相姜寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第六十七頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 金闕左首相姜 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-9': [
+        { type: 'festival', title: '＊ 道統始祖宇宙主宰玄穹高上帝至誕', note: '子刻舉行依儀式' }
+      ],
+      '1-13': [
+        {
+          type: 'ritual',
+          title: '恭祝 協天大帝華誕',
+          scriptures: [],
+          salute: '恭向 協天大帝 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-15': [
+        { type: 'festival', title: '＊ 先天無生聖母聖誕', note: '子刻舉行依儀式' },
+        {
+          type: 'ritual',
+          title: '恭祝 金闕玄武大元帥有熊氏軒轅皇帝華誕',
+          note: '※【子刻已恭祝完，午刻省略】',
+          scriptures: [
+            '恭誦 金闕玄武大元帥有熊氏寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十六頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 金闕玄武大元帥有熊氏軒轅皇帝 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-16': [
+        {
+          type: 'ritual',
+          title: '恭祝 先天鈞天上帝先天至誕、無生聖宮右相天機閣主任秘書玄玄上帝先天至誕、第三十天妙儀天天王華誕',
+          scriptures: [
+            '恭誦 先天鈞天上帝聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第三十五頁。',
+            '恭誦 無生聖宮右相天機閣主任秘書玄玄上帝聖誥，請翻開 第三十八頁。',
+            '恭誦 第三十天妙儀天天王寶誥，請翻開 第九十頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 先天鈞天上帝、無生聖宮右相天機閣主任秘書玄玄上帝、第三十天妙儀天天王 行八跪十六叩 祝賀禮；鐘鼓齊鳴二十一響。',
+          riteBadge: '八跪十六叩・鐘鼓二十一響'
+        }
+      ],
+      '1-19': [
+        {
+          type: 'ritual',
+          title: '恭祝 第二十一天釋化天天王華誕',
+          scriptures: ['恭誦 第二十一天釋化天天王寶誥(教壇課程)，請翻開 第五十六頁，請放下教壇課程。'],
+          salute: '恭向 第二十一天釋化天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-22': [
+        {
+          type: 'ritual',
+          title: '恭祝 第十五天蕭蕭天天王華誕',
+          scriptures: ['恭誦 第十五天蕭蕭天天王寶誥(教壇課程)，請翻開 第五十八頁，請放下教壇課程。'],
+          salute: '恭向 第十五天蕭蕭天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-23': [
+        {
+          type: 'ritual',
+          title: '恭祝 第十二天瀟然天天王華誕',
+          scriptures: ['恭誦 第十二天瀟然天天王寶誥(教壇課程)，請翻開 第七十四頁，請放下教壇課程。'],
+          salute: '恭向 第十二天瀟然天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-26': [
+        {
+          type: 'ritual',
+          title: '恭祝 第七天鸞鳴天天王華誕',
+          scriptures: ['恭誦 第七天鸞鳴天天王寶誥(教壇課程)，請翻開 第五十頁，請放下教壇課程。'],
+          salute: '恭向 第七天鸞鳴天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-27': [
+        {
+          type: 'ritual',
+          title: '恭祝 第二十四天虛為天天王華誕',
+          scriptures: ['恭誦 第二十四天虛為天天王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第九十三頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 第二十四天虛為天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '1-30': [
+        {
+          type: 'ritual',
+          title: '恭祝 泰清聖尊先天華誕、過特首相、金闕岳武特首相、第二十九天渺渺天天王、第一天震天天王華誕',
+          scriptures: [
+            '恭誦 泰清聖尊聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十四十頁（註：第四十四頁）。',
+            '恭誦 過特首相聖誥，請翻開 第四十七頁。',
+            '恭誦 金闕岳武特首相寶誥，請翻開 第六十一頁。',
+            '恭誦 第二十九天渺渺天天王寶誥，請翻開 第九十一頁。',
+            '恭誦 第一天震天天王寶誥，請翻開 第一0四頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 泰清聖尊、過特首相、第二十九天渺渺天天王、第一天震天天王 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 二月 ====================
+      '2-2': [
+        {
+          type: 'ritual',
+          title: '恭祝 五老水祖渺渺溟溟大天尊、第八天暴烈天天王華誕',
+          scriptures: [
+            '恭誦 五老總聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十五頁。',
+            '恭誦 第八天暴烈天天王寶誥，請翻開 第一0一頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 五老水祖渺渺溟溟大天尊、第八天暴烈天天王 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 神德教主(帝堯)華誕',
+          scriptures: [],
+          salute: '恭向 神德教主(帝堯) 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-3': [
+        {
+          type: 'ritual',
+          title: '恭祝 日光大帝華誕',
+          scriptures: ['恭誦 日光大帝寶誥，(教壇課程)，請翻開 第五十五頁，請放下教壇課程。'],
+          salute: '恭向 日光大帝 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-5': [
+        {
+          type: 'ritual',
+          title: '恭祝 華光聖母元誕',
+          scriptures: ['恭誦 華光聖母寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一0九頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 華光聖母 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-10': [
+        {
+          type: 'ritual',
+          title: '恭祝 天德主宰華誕',
+          scriptures: ['恭誦 天德主宰寶誥(教壇課程)，請翻開 第五十一頁，請放下教壇課程。'],
+          salute: '恭向 天德主宰 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-12': [
+        {
+          type: 'ritual',
+          title: '恭祝 第十八天龍虎天天王華誕',
+          scriptures: ['恭誦 第十八天龍虎天天王寶誥(教壇課程)，請翻開 第六十頁，請放下教壇課程。'],
+          salute: '恭向 第十八天龍虎天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-13': [
+        {
+          type: 'ritual',
+          title: '恭祝 第二十天哈哈天天王華誕',
+          scriptures: ['恭誦 第二十天哈哈天天王寶誥(教壇課程)，請翻開 第六十六頁，請放下教壇課程。'],
+          salute: '恭向 第二十天哈哈天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-15': [
+        {
+          type: 'ritual',
+          title: '恭祝 先天天樞總聖先天至誕、金闕特上相文昌帝君華誕',
+          scriptures: [
+            '恭誦 先天天樞總聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第三十六頁。',
+            '恭誦 金闕特上相文昌帝君寶誥，請翻開 第六十一頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 先天天樞總聖、金闕特上相文昌帝君 行八跪十六叩 祝賀禮；鐘鼓齊鳴二十一響。',
+          riteBadge: '八跪十六叩・鐘鼓二十一響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 太上教主華誕',
+          scriptures: [],
+          salute: '恭向 太上教主 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-16': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕應元刑部尚書張桓侯、第二十三天非非天天王華誕',
+          scriptures: [
+            '恭誦 金闕應元刑部尚書張桓侯寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十三頁。',
+            '恭誦 第二十三天非非天天王寶誥，請翻開 第九十四頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 金闕應元刑部尚書張桓侯、第二十三天非非天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-17': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕應元工部尚書魯華誕',
+          scriptures: ['恭誦 金闕應元工部尚書魯寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十五頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 金闕應元工部尚書魯 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-19': [
+        {
+          type: 'ritual',
+          title: '恭祝 慈航觀世音菩薩元誕',
+          scriptures: ['恭誦 慈航觀世音菩薩寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一一0頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 慈航觀世音菩薩 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '2-20': [
+        {
+          type: 'ritual',
+          title: '恭祝 第九天木鐸天天王華誕',
+          scriptures: ['恭誦 第九天木鐸天天王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一00頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 第九天木鐸天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 三月 ====================
+      '3-3': [
+        {
+          type: 'ritual',
+          title: '恭祝 紫微北極大帝、金闕真武大元帥有巢氏玄天大帝華誕',
+          scriptures: [
+            '恭誦 北極寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第五十七頁。',
+            '恭誦 金闕真武大元帥有巢氏寶誥，請翻開 第八十七頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 紫微北極大帝、金闕真武大元帥有巢氏玄天大帝 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '3-6': [
+        {
+          type: 'ritual',
+          title: '恭祝 第二十六天敬銘天天王華誕',
+          scriptures: ['恭誦 第二十六天敬銘天天王寶誥(教壇課程)，請翻開 第六十八頁，請放下教壇課程。'],
+          salute: '恭向 第二十六天敬銘天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '3-8': [
+        {
+          type: 'ritual',
+          title: '恭祝 亞天聖父華誕',
+          scriptures: [],
+          salute: '恭向 亞天聖父 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '3-13': [
+        {
+          type: 'ritual',
+          title: '恭祝 禦蔻教主華誕',
+          scriptures: [],
+          salute: '恭向 禦蔻教主 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '3-15': [
+        {
+          type: 'ritual',
+          title: '恭祝 承德至尊崇仁大帝華誕',
+          scriptures: ['恭誦 承德至尊崇仁大帝寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第五十四頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 承德至尊崇仁大帝 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        },
+        {
+          type: 'assembly',
+          title: '適逢 上元龍華結會日・禮敬 上元龍華主宰彌勒古佛',
+          scriptures: ['恭誦 彌勒古佛寶誥，請起《天曹應元寶誥》，請翻開 第六十二頁，請放下《天曹應元寶誥》。'],
+          salute: '行三跪九叩禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '3-20': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕應元吏部尚書比干華誕',
+          scriptures: ['恭誦 金闕應元吏部尚書比干寶誥，(教壇課程)，請翻開 第六十一頁，請放下教壇課程。'],
+          salute: '恭向 金闕應元吏部尚書比干 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '3-25': [
+        {
+          type: 'ritual',
+          title: '恭祝 悅意夫人元誕',
+          scriptures: ['恭誦 悅意夫人寶誥，(教壇課程)，請翻開 第七十九頁，請放下教壇課程。'],
+          salute: '恭向 悅意夫人 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '3-30': [
+        {
+          type: 'ritual',
+          title: '恭祝 第十天一線天天王華誕',
+          scriptures: ['恭誦 第十天一線天天王寶誥(教壇課程)，請翻開 第六十二頁，請放下教壇課程。'],
+          salute: '恭向 第十天一線天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 四月 ====================
+      '4-1': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕應元選舉部尚書李華誕',
+          scriptures: ['恭誦 金闕應元選舉部尚書李寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十三頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 金闕應元選舉部尚書李 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '4-3': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕天朋大元帥殷華誕',
+          scriptures: ['恭誦 金闕天朋大元帥殷寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十八頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 金闕天朋大元帥殷 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '4-4': [
+        { type: 'festival', title: '＊ 慈恩節 依儀式' },
+        {
+          type: 'ritual',
+          title: '慶祝 坤元輔教慈恩聖母元誕（炁承文殊菩薩、清涼聖母，倒裝救劫）',
+          scriptures: ['恭誦 坤元輔教慈恩聖母寶誥(教壇課程)，請翻開 第四十頁，請放下教壇課程。'],
+          salute: '行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 五老木祖青玄至極聖華誕',
+          scriptures: ['恭誦 五老總聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十五頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 五老木祖青玄至極聖 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 神穆教主（帝舜）華誕',
+          scriptures: [],
+          salute: '恭向 神穆教主（帝舜） 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '4-5': [
+        { type: 'festival', title: '＊ 本師節 依儀式' },
+        {
+          type: 'ritual',
+          title: '慶祝 本師世尊 極初大帝華誕（感恩依願人間救劫）',
+          scriptures: ['恭誦 本師世尊極初大帝尊贊，請起《本師世尊極初大帝尊贊》，行啟經禮，請翻開 第三頁，請放下尊贊。'],
+          salute: '行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 三期主宰、無始古佛、春期主宰、天人教主、清靈主宰維法佛王、無極無聖英皇、第三十二天無極天天王、第三十一天玄極天天王華誕',
+          scriptures: [
+            '恭誦 三期主宰聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十一頁。',
+            '恭誦 無始古佛華誕寶誥，請翻開 第四十九頁。',
+            '恭誦 春期主宰寶誥，請翻開 第五十二-一頁。',
+            '恭誦 天人教主寶誥，請翻開 第五十二-三頁。',
+            '恭誦 清靈主宰維法佛王寶誥，請翻開 第五十七頁。',
+            '恭誦 無極無聖英皇寶誥，請翻開 第六十九頁。',
+            '恭誦 第三十二天無極天天王寶誥，請翻開 第八十九頁。',
+            '恭誦 第三十一天玄極天天王寶誥，請翻開 第八十九頁，請放下教壇課程。'
+          ],
+          salute: '恭向 三期主宰、無始古佛、春期主宰、天人教主、清靈主宰維法佛王、無極無聖英皇、第三十二天無極天天王、第三十一天玄極天天王 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '4-8': [
+        {
+          type: 'ritual',
+          title: '恭祝 釋迦教主華誕',
+          scriptures: [],
+          salute: '恭向 釋迦教主 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '4-12': [
+        {
+          type: 'ritual',
+          title: '恭祝 亞天聖母元誕',
+          scriptures: ['恭誦 亞天聖母寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一一0頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 亞天聖母 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '4-14': [
+        {
+          type: 'ritual',
+          title: '恭祝 呂祖華誕',
+          scriptures: ['恭誦 呂祖寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第五十八頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 呂祖 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '4-18': [
+        {
+          type: 'ritual',
+          title: '恭祝 宇宙監經大天尊華誕',
+          scriptures: ['恭誦 宇宙監經大天尊寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第六十八頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 宇宙監經大天尊 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 太覺威靈大天尊華誕',
+          scriptures: [],
+          salute: '恭向 太覺威靈大天尊 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '4-19': [
+        {
+          type: 'ritual',
+          title: '恭祝 燧人氏華誕',
+          scriptures: [],
+          salute: '恭向 燧人氏 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '4-21': [
+        {
+          type: 'ritual',
+          title: '恭祝 無形古佛華誕',
+          scriptures: ['恭誦 無形古佛聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十二頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 無形古佛 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '4-28': [
+        {
+          type: 'ritual',
+          title: '恭祝 劉總天君華誕',
+          scriptures: [],
+          salute: '恭向 劉總天君 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 五月 ====================
+      '5-1': [
+        {
+          type: 'ritual',
+          title: '恭祝 五老火祖性文至剛靈根華誕',
+          scriptures: ['恭誦 五老總聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十五頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 五老火祖性文至剛靈根 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '5-4': [{ type: 'festival', title: '＊ 坤元日 依儀式' }],
+      '5-6': [
+        {
+          type: 'ritual',
+          title: '恭祝 伏羲皇帝華誕',
+          scriptures: [],
+          salute: '恭向 伏羲皇帝 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '5-10': [
+        {
+          type: 'ritual',
+          title: '恭祝 太白金祖華誕',
+          scriptures: ['恭誦 太白金祖寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第六十頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 太白金祖 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '5-13': [
+        {
+          type: 'ritual',
+          title: '恭祝 一炁宗主、中皇玄靈上帝華誕',
+          scriptures: [
+            '恭誦 一炁宗主聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十頁。',
+            '恭誦 中皇玄靈上帝聖誥，請翻開 第四十六頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 一炁宗主、中皇玄靈上帝 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 天德教主華誕',
+          scriptures: [],
+          salute: '恭向 天德教主 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '5-30': [
+        {
+          type: 'ritual',
+          title: '恭祝 國基福祿壽三清座 壽祖延壽秉德至尊華誕',
+          scriptures: ['恭誦 國基福祿壽三清座總誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一0六頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 國基福祿壽三清座 壽祖延壽秉德至尊 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 六月 ====================
+      '6-1': [
+        {
+          type: 'ritual',
+          title: '恭祝 第六天無文天天王、鴻鈞老祖華誕',
+          scriptures: [
+            '恭誦 第六天無文天天王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一0二頁。',
+            '恭誦 鴻鈞老祖寶誥，請翻開 第一0五頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 第六天無文天天王、鴻鈞老祖 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '6-5': [
+        {
+          type: 'ritual',
+          title: '恭祝 掌德夫人元誕',
+          scriptures: ['恭誦 掌德夫人寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一一六頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 掌德夫人 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '6-6': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕龐特相、應元都天少皇、第十九天怒雷天天王華誕',
+          scriptures: [
+            '恭誦 金闕龐特相寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第六十五頁。',
+            '恭誦 應元都天少皇寶誥，請翻開 第七十頁。',
+            '恭誦 第十九天怒雷天天王寶誥，請翻開 第九十六頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 金闕龐特相、應元都天少皇、第十九天怒雷天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '6-9': [
+        {
+          type: 'ritual',
+          title: '恭祝 第二十二天空空天天王華誕',
+          scriptures: ['恭誦 第二十二天空空天天王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第九十四頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 第二十二天空空天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '6-10': [
+        {
+          type: 'ritual',
+          title: '恭祝 濟佛祖華誕',
+          scriptures: ['恭誦 濟佛祖寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第五十九頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 濟佛祖 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '6-16': [
+        {
+          type: 'ritual',
+          title: '恭祝 行劫副主宰清期子華誕',
+          scriptures: ['恭誦 行劫副主宰清期子寶誥(教壇課程)，請翻開 第四十四頁，請放下教壇課程。'],
+          salute: '恭向 行劫副主宰清期子 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '6-17': [
+        {
+          type: 'ritual',
+          title: '恭祝 第二十五天阿佐天天王華誕',
+          scriptures: ['恭誦 第二十五天阿佐天天王寶誥(教壇課程)，請翻開 第五十四頁，請放下教壇課程。'],
+          salute: '恭向 第二十五天阿佐天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '6-18': [
+        {
+          type: 'ritual',
+          title: '恭祝 源天天皇、金闕應元兵部尚書胡、第十四天霹靂天天王華誕',
+          scriptures: [
+            '恭誦 源天天皇聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第三十九頁。',
+            '恭誦 金闕應元兵部尚書胡寶誥，請翻開 第八十四頁。',
+            '恭誦 第十四天霹靂天天王寶誥，請翻開 第九十八頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 源天天皇、金闕應元兵部尚書胡、第十四天霹靂天天王 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '6-19': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕應元雷部尚書王華誕',
+          scriptures: ['恭誦 金闕應元雷部尚書王寶誥(教壇課程)，請翻開 第七十五頁，請放下教壇課程。'],
+          salute: '恭向 金闕應元雷部尚書王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '6-24': [
+        {
+          type: 'ritual',
+          title: '恭祝 王尚宰華誕',
+          scriptures: ['恭誦 王尚宰寶誥，請起《天人親和北斗徵祥真經》，行啟經禮，請翻開 第三十八頁，請放下《天人親和北斗徵祥真經》。'],
+          note: '※（一跪一叩部分於集體持誦時均免行禮）',
+          salute: '恭向 王尚宰 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 七月 ====================
+      '7-1': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕應元禮部尚書周公華誕',
+          scriptures: ['恭誦 金闕應元禮部尚書周公寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十二頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 金闕應元禮部尚書周公 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '7-2': [
+        {
+          type: 'ritual',
+          title: '恭祝 玄德少祖華誕、上元夫人元誕',
+          scriptures: [
+            '恭誦 玄德少祖寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一0五頁。',
+            '恭誦 上元夫人寶誥，請翻開 第一一一頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 玄德少祖、上元夫人 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '7-3': [
+        {
+          type: 'ritual',
+          title: '恭祝 天極教主（盤古氏）華誕',
+          scriptures: [],
+          salute: '恭向 天極教主（盤古氏） 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '7-5': [
+        {
+          type: 'ritual',
+          title: '恭祝 掌文夫人元誕',
+          scriptures: ['恭誦 掌文夫人寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一一六頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 掌文夫人 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '7-7': [
+        {
+          type: 'ritual',
+          title: '恭祝 土德王、第五天浩然天天王華誕',
+          scriptures: [
+            '恭誦 土德王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第七十四頁。',
+            '恭誦 第五天浩然天天王寶誥，請翻開 第一0二頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 土德王、第五天浩然天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '7-13': [
+        {
+          type: 'ritual',
+          title: '恭祝 北宗洪祖華誕',
+          scriptures: [],
+          salute: '恭向 北宗洪祖 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '7-15': [
+        {
+          type: 'assembly',
+          title: '適逢 中元龍華結會日・禮敬 中元龍華主宰無始古佛',
+          scriptures: ['恭誦 無始古佛寶誥(教壇課程)，請翻開 第四十五頁，請放下教壇課程。'],
+          salute: '行四跪八叩禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '7-16': [
+        {
+          type: 'ritual',
+          title: '恭祝 萬靈兼主華誕',
+          scriptures: ['恭誦 萬靈兼主寶誥，(教壇課程)，請翻開 第五十三頁，請放下教壇課程。'],
+          salute: '恭向 萬靈兼主 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '7-18': [
+        {
+          type: 'ritual',
+          title: '恭祝 瑤池金母金誕、應元地曹少皇華誕',
+          scriptures: [
+            '恭誦 瑤池金母聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一0八頁。',
+            '恭誦 應元地曹少皇寶誥，請翻開 第七十頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 瑤池金母、應元地曹少皇 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '7-30': [
+        {
+          type: 'ritual',
+          title: '恭祝 國基福祿壽 三清座祿祖法源德玄上真華誕',
+          scriptures: ['恭誦 國基福祿壽 三清座總誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一0六頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 國基福祿壽 三清座祿祖法源德玄上真 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 地藏菩薩華誕',
+          scriptures: [],
+          salute: '恭向 地藏菩薩 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 八月 ====================
+      '8-1': [
+        {
+          type: 'ritual',
+          title: '恭祝 首席正法文略導師華誕',
+          scriptures: ['恭誦 首席正法文略導師寶誥(教壇課程)，請翻開 第三十九頁，請放下教壇課程。'],
+          salute: '恭向 首席正法文略導師 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '8-4': [
+        {
+          type: 'ritual',
+          title: '恭祝 文皇倉頡夫子華誕',
+          scriptures: [],
+          salute: '恭向 文皇倉頡夫子 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '8-8': [
+        {
+          type: 'ritual',
+          title: '恭祝 五老土祖混混源源祖華誕',
+          scriptures: ['恭誦 五老總聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十五頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 五老土祖混混源源祖 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 神明教主（帝禹）華誕',
+          scriptures: [],
+          salute: '恭向 神明教主（帝禹） 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '8-15': [
+        { type: 'festival', title: '＊ 祀道節 依儀式' },
+        {
+          type: 'ritual',
+          title: '恭祝 紫微北極大帝顯應、無聲玄母、淨元如來、紫英掌印夫人元誕',
+          scriptures: [
+            '恭誦 北極寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第五十七頁。',
+            '恭誦 無聲玄母寶誥，請翻開 第一一一頁。',
+            '恭誦 淨元如來寶誥，請翻開 第一一二頁。',
+            '恭誦 紫英掌印夫人寶誥，請翻開 第一一五頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 紫微北極大帝、無聲玄母、淨元如來、紫英掌印夫人 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 雲龍教主華誕、太上教主、釋迦教主、禦寇教主及基督教主華誕',
+          scriptures: [],
+          salute: '行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '8-16': [
+        {
+          type: 'ritual',
+          title: '恭祝 御使十方清平皇君大總監華誕',
+          scriptures: ['恭誦 御使十方清平皇君大總監寶誥(教壇課程)，請翻開 第四十二頁，請放下教壇課程。'],
+          salute: '恭向 御使十方清平皇君大總監 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '8-27': [
+        {
+          type: 'ritual',
+          title: '恭祝 大成至聖及文宣素王華誕',
+          scriptures: [],
+          salute: '恭向 大成至聖及文宣素王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 九月 ====================
+      '9-1': [
+        {
+          type: 'ritual',
+          title: '恭祝 先天無生聖母顯應',
+          scriptures: ['恭誦 無生聖母聖誥（教壇課程），請翻開 第三十一頁，請放下教壇課程。'],
+          salute: '恭向 天地至祖先天無生聖母 行九跪十八叩 祝賀禮；鐘鼓齊鳴二十五響。',
+          riteBadge: '九跪十八叩・鐘鼓二十五響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 道統始祖宇宙主宰玄穹高上帝顯應',
+          scriptures: ['恭誦 道統始祖宇宙主宰玄穹高上帝聖誥（教壇課程），請翻開 第三十二頁，請放下教壇課程。'],
+          salute: '恭向 道統始祖宇宙主宰玄穹高上帝 行八跪十六叩 祝賀禮；鐘鼓齊鳴二十一響。',
+          riteBadge: '八跪十六叩・鐘鼓二十一響'
+        }
+      ],
+      '9-2': [
+        {
+          type: 'ritual',
+          title: '恭祝 中皇玄靈上帝顯應',
+          scriptures: ['恭誦 玄靈上帝聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十六頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 中皇玄靈上帝 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '9-4': [
+        {
+          type: 'ritual',
+          title: '恭祝 摩利攴天大聖先天斗姥元君顯應',
+          scriptures: ['恭誦 先天斗姥元君寶誥，請起《天人親和北斗徵祥真經》，行啟經禮，請翻開 第三十六頁，請放下《天人親和北斗徵祥真經》。'],
+          note: '※（一跪一叩，於集體持誦時均免禮）',
+          salute: '恭向 先天斗姥元君 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '9-5': [
+        {
+          type: 'ritual',
+          title: '恭祝 源天天皇顯應',
+          scriptures: ['恭誦 源天天皇聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第三十九頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 源天天皇 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '9-6': [
+        {
+          type: 'ritual',
+          title: '恭祝 三期主宰顯應',
+          scriptures: ['恭誦 三期主宰聖誥（教壇課程），請翻開 第三十六頁，請放下教壇課程。'],
+          salute: '恭向 三期主宰 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '9-7': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕玄武大元帥有熊氏軒轅皇帝顯應',
+          scriptures: ['恭誦 金闕玄武大元帥有熊氏寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十六頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 金闕玄武大元帥有熊氏軒轅皇帝 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '9-8': [
+        {
+          type: 'ritual',
+          title: '恭祝 瑤池金母顯應',
+          scriptures: ['恭誦 瑤池金母聖誥(教壇課程)，請翻開 第七十八頁，請放下壇課程。'],
+          salute: '恭向 瑤池金母 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '9-9': [
+        {
+          type: 'ritual',
+          title: '恭祝 先天鈞天上帝顯應、無生聖宮左相天機閣首席參議太虛子顯應、泰清聖尊先天證位暨顯應、南斗華誕、金闕玉虛十一祖文特上相華誕、萬法王華誕、金闕真武大元帥有巢氏玄天大帝顯應、萬法凡主宰九天玄女元誕',
+          scriptures: [
+            '恭誦 先天鈞天上帝聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第三十五頁。',
+            '恭誦 無生聖宮左相天機閣首席參議太虛子聖誥，請翻開 第三十八頁。',
+            '恭誦 泰清聖誥，請翻開 第四十四頁。',
+            '恭誦 南斗寶誥，請翻開 第六十三頁。',
+            '恭誦 金闕玉虛十一祖文特上相寶誥，請翻開 第六十五頁。',
+            '恭誦 萬法教主寶誥，請翻開 第八十頁。',
+            '恭誦 金闕真武大元帥有巢氏寶誥，請翻開 第八十七頁。',
+            '恭誦 萬法凡主宰九天玄女寶誥，請翻開 第一一三頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 先天鈞天上帝、無生聖宮左相天機閣首席參議太虛子、泰清聖尊、南斗、金闕玉虛十一祖文特上相、萬法教主、玄天大帝、萬法凡主宰九天玄女 行八跪十六叩 祝賀禮；鐘鼓齊鳴二十一響。',
+          riteBadge: '八跪十六叩・鐘鼓二十一響'
+        }
+      ],
+      '9-10': [
+        {
+          type: 'ritual',
+          title: '恭祝 木德王、金德王、火德王、水德王、開元計都星君華誕',
+          scriptures: [
+            '恭誦 木德王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第七十四頁。',
+            '恭誦 金德王寶誥，請翻開 第七十五頁。',
+            '恭誦 火德王寶誥，請翻開 第七十六頁。',
+            '恭誦 水德王寶誥，請翻開 第七十六頁。',
+            '恭誦 開元計都星君寶誥，請翻開 第七十八頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 木德王、金德王、火德王、水德王、開元計都星君 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '9-13': [{ type: 'festival', title: '＊ 慶化節 依儀式' }],
+      '9-15': [
+        {
+          type: 'assembly',
+          title: '適逢 下元龍華結會日・禮敬 下元龍華主宰',
+          scriptures: ['恭誦 太靈殿主寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第五十三頁，請放下《天曹應元寶誥》。'],
+          salute: '行三跪九叩禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '9-16': [
+        {
+          type: 'ritual',
+          title: '恭祝 無上法王、金闕天佑大元帥子華誕',
+          scriptures: [
+            '恭誦 無上法王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十頁。',
+            '恭誦 金闕天佑大元帥子寶誥，請翻開 第八十八頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 無上法王、金闕天佑大元帥子 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '9-18': [
+        {
+          type: 'ritual',
+          title: '恭祝 李特首相華誕',
+          scriptures: ['恭誦 李特首相聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十七頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 李特首相 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '9-19': [
+        {
+          type: 'ritual',
+          title: '恭祝 第二十七天玄明天天王華誕',
+          scriptures: ['恭誦 第二十七天玄明天天王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第九十二頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 第二十七天玄明天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '9-30': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕右首相傅華誕、國基福祿壽三清座福祖洪化一炁靈根華誕',
+          scriptures: [
+            '恭誦 金闕右首相傅寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第六十七頁。',
+            '恭誦 國基福祿壽三清座總誥，請翻開 第一0六頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 金闕右首相傅、國基福祿壽三清座福祖洪化一炁靈根 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 十月 ====================
+      '10-1': [
+        {
+          type: 'ritual',
+          title: '恭祝 尚清聖尊、太靈殿主、第二十八天太荒天天王、第十一天虎臥天天王華誕',
+          scriptures: [
+            '恭誦 尚清聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十四頁。',
+            '恭誦 太靈殿主寶誥，請翻開 第五十三頁。',
+            '恭誦 第二十八天太荒天天王寶誥，請翻開 第九十一頁。',
+            '恭誦 第十一天虎臥天天王寶誥，請翻開 第九十九頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 尚清聖尊、太靈殿主、第二十八天太荒天天王、第十一天虎臥天天王 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 武王華誕',
+          scriptures: [],
+          salute: '恭向 武王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '10-9': [
+        {
+          type: 'ritual',
+          title: '恭祝 殿左直奏中天太傅華誕',
+          scriptures: ['恭誦 殿左直奏中天太傅寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第六十八頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 殿左直奏中天太傅 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '10-10': [
+        {
+          type: 'ritual',
+          title: '恭祝 文王華誕',
+          scriptures: [],
+          salute: '恭向 文王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '10-11': [
+        {
+          type: 'ritual',
+          title: '恭祝 第四天激烈天天王華誕',
+          scriptures: ['恭誦 第四天激烈天天王寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一0三頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 第四天激烈天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '10-15': [
+        {
+          type: 'ritual',
+          title: '恭祝 開元羅睺星君華誕',
+          scriptures: ['恭誦 開元羅睺星君寶誥(教壇課程)，請翻開 第八十頁，請放下教壇課程。'],
+          salute: '恭向 開元羅睺星君 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '10-16': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕特相諸葛、第十七天月朗天天王華誕',
+          scriptures: [
+            '恭誦 金闕特相諸葛寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第六十四頁。',
+            '恭誦 第十七天月朗天天王寶誥，請翻開 第九十七頁，請放下《天曹應元寶誥》。'
+          ],
+          salute: '恭向 金闕特相諸葛、第十七天月朗天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '10-20': [
+        {
+          type: 'ritual',
+          title: '恭祝 萬定師主華誕',
+          scriptures: ['恭誦 萬定師主寶誥（教壇課程），請翻開 第六十九頁，請放下教壇課程。'],
+          salute: '恭向 萬定師主 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 十一月 ====================
+      '11-1': [{ type: 'festival', title: '＊ 凌霄直轄帝教寶殿奠基日 依儀式' }],
+      '11-8': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕玉樞六祖普濟開元妙道天尊華誕',
+          scriptures: ['恭誦 金闕玉樞六祖普濟開元妙道天尊寶誥，（教壇課程），請翻開 第八十三頁，請放下教壇課程。'],
+          salute: '恭向 金闕玉樞六祖普濟開元妙道天尊 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '11-11': [
+        {
+          type: 'ritual',
+          title: '恭祝 第十六天心印天天王華誕',
+          scriptures: ['恭誦 第十六天心印天天王寶誥（教壇課程），請翻開 第七十二頁，請放下教壇課程。'],
+          salute: '恭向 第十六天心印天天王 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '11-12': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕應元瘟部尚書張華誕',
+          scriptures: ['恭誦 金闕應元瘟部尚書張寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第八十五頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 金闕應元瘟部尚書張 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '11-20': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕應元農部尚書后稷華誕',
+          scriptures: ['恭誦 金闕應元農部尚書后稷寶誥（教壇課程），請翻開 第六十三頁，請放下教壇課程。'],
+          salute: '恭向 金闕應元農部尚書后稷 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '11-21': [
+        {
+          type: 'ritual',
+          title: '恭祝 首席督統鐳力前鋒華誕',
+          scriptures: ['恭誦 首席督統鐳力前鋒寶誥（教壇課程），請翻開 第三十八頁，請放下教壇課程。'],
+          salute: '恭向 首席督統鐳力前鋒 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '11-28': [
+        {
+          type: 'ritual',
+          title: '恭祝 金闕葉特相華誕',
+          scriptures: ['恭誦 金闕葉特相寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第六十六頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 金闕葉特相 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '11-30': [
+        {
+          type: 'ritual',
+          title: '恭祝 基督教主華誕',
+          scriptures: [],
+          salute: '恭向 基督教主 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+
+      // ==================== 十二月 ====================
+      '12-6': [
+        {
+          type: 'ritual',
+          title: '恭祝 上元夫人元顯',
+          scriptures: ['恭誦 上元夫人寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第一一一頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 上元夫人 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        },
+        {
+          type: 'ritual',
+          title: '恭祝 雲龍教主華誕',
+          scriptures: [],
+          salute: '恭向 雲龍教主 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '12-9': [
+        { type: 'festival', title: '＊ 清平節 依儀式' },
+        {
+          type: 'ritual',
+          title: '恭祝 行劫主宰定危子華誕',
+          scriptures: ['恭誦 行劫主宰定危子寶誥（教壇課程），請翻開 第四十三頁，請放下教壇課程。'],
+          salute: '恭向 行劫主宰定危子 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '12-10': [
+        {
+          type: 'ritual',
+          title: '恭祝 鎮河守嶽少皇華誕',
+          scriptures: ['恭誦 鎮河守嶽少皇寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第七十一頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 鎮河守嶽少皇 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '12-17': [
+        {
+          type: 'ritual',
+          title: '恭祝 五老金祖烈煉金精主華誕',
+          scriptures: ['恭誦 五老總聖誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十五頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 五老金祖烈煉金精主 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '12-19': [
+        {
+          type: 'ritual',
+          title: '恭祝 先天萬聖靈根先天華誕',
+          scriptures: ['恭誦 先天萬聖靈根寶誥，請起《天曹應元寶誥》，行啟經禮，請翻開 第四十八頁，請放下《天曹應元寶誥》。'],
+          salute: '恭向 先天萬聖靈根 行四跪八叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '四跪八叩・鐘鼓九響'
+        }
+      ],
+      '12-25': [
+        { type: 'festival', title: '＊ 巡天節 依儀式', note: '（子刻 接駕、送駕，依聖訓所訂時刻）' },
+        {
+          type: 'ritual',
+          title: '恭祝 金闕特上相文昌帝君顯應',
+          scriptures: ['恭誦 金闕特上相文昌帝君寶誥，（教壇課程），請翻開 第五十七頁，請放下教壇課程。'],
+          salute: '恭向 金闕特上相文昌帝君 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '12-27': [
+        {
+          type: 'ritual',
+          title: '恭祝 春期副主宰證道',
+          scriptures: ['恭誦 春期副主宰寶誥，（教壇課程），請翻開 第三十九之二頁'],
+          salute: '恭向 春期副主宰 行三跪九叩 祝賀禮；鐘鼓齊鳴九響。',
+          riteBadge: '三跪九叩・鐘鼓九響'
+        }
+      ],
+      '12-28': [
+        { type: 'festival', title: '＊ 大同節 依儀式', note: '（農曆十二月廿八、廿九、三十任選一天舉行）' }
+      ],
+      '12-29': [
+        { type: 'festival', title: '＊ 大同節 依儀式', note: '（農曆十二月廿八、廿九、三十任選一天舉行）' }
+      ],
+      '12-30': [
+        { type: 'festival', title: '＊ 大同節 依儀式', note: '（農曆十二月廿八、廿九、三十任選一天舉行）' }
+      ]
+    };
+
+    // =========================================================================
+    // 4. 應用程式狀態管理
+    // =========================================================================
+    const todayISOInit = getTaipeiTodayISO();
+    const todayYearInit = parseInt(todayISOInit.split('-')[0], 10);
+    const todayMonthInit = parseInt(todayISOInit.split('-')[1], 10);
+
+    const state = {
+      todayISO: todayISOInit,
+      currentISO: todayISOInit,
+      activeTab: 'today',
+      calYear: todayYearInit,
+      calMonth: todayMonthInit,
+      calSelectedISO: todayISOInit,
+      upcomingDays: 14,
+      lunarTableYear: todayYearInit,
+      selectedLunarMonthFilter: 0,
+      solarTableYear: todayYearInit,
+      teleprompter: false,
+      lunar30FallbackMsg: ''
+    };
+
+    // =========================================================================
+    // 5. 輔助與渲染工具函式
+    // =========================================================================
+
+    /**
+     * 高亮經本名稱、頁碼與紅色粗體 (教壇課程)，方便司儀一眼辨識
+     */
+    function highlightScriptureText(text) {
+      return text
+        .replace(/([（(]教壇課程[）)])/g, '<span class="font-black text-red-600 bg-red-50 px-1 rounded">$1</span>')
+        .replace(/《([^》]+)》/g, '<span class="font-bold text-indigoDeep">《$1》</span>')
+        .replace(/(第[一二三四五六七八九十0○零\-之]+頁)/g, '<span class="tp-page inline-block px-1.5 py-0.5 mx-0.5 rounded bg-vermilionBg text-vermilion font-black border border-vermilion/25">$1</span>');
+    }
+
+    /**
+     * 渲染單一儀軌卡片清單
+     */
+    function renderRitualCards(items, calendarSource = 'lunar') {
+      if (!items || items.length === 0) return '';
+
+      return items.map(item => {
+        const isGregorian = item.calendar === 'gregorian' || calendarSource === 'gregorian';
+
+        // 1. ※※ 冬至日特別注意卡片
+        if (item.type === 'solar_solstice') {
+          return `
+            <div class="bg-amber-50/95 rounded-2xl p-4 sm:p-5 border-2 border-amber-500 shadow-sm space-y-3.5">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="tp-badge px-2.5 py-0.5 rounded-lg bg-red-700 text-white text-xs font-bold tracking-wider">【※※ 國曆節氣注意】</span>
+                  ${item.riteBadge ? `<span class="tp-badge px-2.5 py-0.5 rounded-lg text-xs font-bold bg-white text-vermilion border border-vermilion/30">${item.riteBadge}</span>` : ''}
+                </div>
+                <h4 class="tp-title font-serif text-lg sm:text-xl font-black text-vermilion leading-snug">${item.title}</h4>
+                ${item.dateLabel ? `<div class="text-xs sm:text-sm font-bold text-amber-900">${item.dateLabel}</div>` : ''}
+                ${item.note ? `<div class="tp-text text-sm font-bold text-red-800 bg-white px-3 py-2 rounded-xl border border-red-300">${item.note}</div>` : ''}
+              </div>
+              <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-amber-300 space-y-2">
+                <div class="text-xs font-bold text-bronze tracking-wider">【恭誦聖誥與經本頁碼】</div>
+                <ul class="space-y-2">
+                  ${item.scriptures.map(s => `
+                    <li class="tp-text text-sm sm:text-base text-ink leading-relaxed flex items-start gap-2">
+                      <span class="text-bronze font-bold mt-0.5 shrink-0">•</span>
+                      <span>${highlightScriptureText(s)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <div class="bg-vermilionBg rounded-xl p-3.5 border border-vermilion/30">
+                <div class="text-xs font-bold text-vermilion mb-1">【祝賀禮與鐘鼓】</div>
+                <p class="tp-text text-sm sm:text-base font-bold text-ink leading-relaxed">${item.salute}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        // 2. 國曆教節卡片
+        if (item.type === 'solar_festival') {
+          return `
+            <div class="bg-indigoBg/80 rounded-2xl p-4 sm:p-5 border-2 border-indigoDeep/30 shadow-xs">
+              <div class="flex items-start gap-2.5">
+                <span class="tp-badge shrink-0 px-2.5 py-0.5 rounded-lg bg-indigoDeep text-white text-xs font-bold tracking-wider mt-0.5">【國曆教節】</span>
+                <div class="space-y-1.5 flex-1">
+                  <h4 class="tp-title font-serif text-lg sm:text-xl font-black text-indigoDeep leading-snug">${item.title}</h4>
+                  ${item.dateLabel ? `<div class="text-xs font-bold text-indigoLight">${item.dateLabel}</div>` : ''}
+                  ${item.salute ? `<p class="tp-text text-sm sm:text-base font-medium text-ink">${item.salute}</p>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 3. 農曆教節卡片
+        if (item.type === 'festival') {
+          return `
+            <div class="bg-vermilionBg rounded-2xl p-4 sm:p-5 border-2 border-vermilion/30 shadow-xs">
+              <div class="flex items-start gap-2.5">
+                <span class="tp-badge shrink-0 px-2.5 py-0.5 rounded-lg bg-vermilion text-white text-xs font-bold tracking-wider mt-0.5">【農曆教節】</span>
+                <div class="space-y-1.5 flex-1">
+                  <h4 class="tp-title font-serif text-lg sm:text-xl font-black text-vermilion leading-snug">${item.title}</h4>
+                  ${item.note ? `<p class="tp-text text-sm sm:text-base font-bold text-ink bg-white/80 px-3 py-1.5 rounded-xl border border-vermilion/20 inline-block">${item.note}</p>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 4. 國曆壽誕 / 農曆聖華誕 / 龍華結會日卡片
+        const isAssembly = item.type === 'assembly';
+        const isSolarRitual = item.type === 'solar_ritual' || isGregorian;
+        const tagLabel = isSolarRitual ? '【國曆壽誕】' : isAssembly ? '【農曆・龍華結會】' : '【農曆・聖華誕】';
+        const tagClass = isSolarRitual
+          ? 'bg-indigoDeep text-white'
+          : isAssembly
+            ? 'bg-bronze text-white'
+            : 'bg-vermilionBg text-vermilion border border-vermilion/30';
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border ${isSolarRitual ? 'border-indigoDeep/30' : 'border-borderWarm'} shadow-sm space-y-3.5">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="tp-badge px-2.5 py-0.5 rounded-lg text-xs font-bold ${tagClass}">${tagLabel}</span>
+                ${item.riteBadge ? `<span class="tp-badge px-2.5 py-0.5 rounded-lg text-xs font-bold bg-vermilionBg text-vermilion border border-vermilion/20">${item.riteBadge}</span>` : ''}
+              </div>
+              <h4 class="tp-title font-serif text-lg sm:text-xl font-bold text-ink leading-relaxed">${item.title}</h4>
+              ${item.note ? `<div class="tp-text text-sm font-bold text-vermilion bg-vermilionBg px-3 py-2 rounded-xl border border-vermilion/30">${item.note}</div>` : ''}
+            </div>
+
+            ${item.scriptures && item.scriptures.length > 0 ? `
+              <div class="bg-paper rounded-xl p-3.5 sm:p-4 border border-borderWarm/80 space-y-2">
+                <div class="text-xs font-bold text-bronze tracking-wider">【恭誦聖誥・寶誥與經本頁碼】</div>
+                <ul class="space-y-2">
+                  ${item.scriptures.map(s => `
+                    <li class="tp-text text-sm sm:text-base text-ink leading-relaxed flex items-start gap-2">
+                      <span class="text-bronze font-bold mt-0.5 shrink-0">•</span>
+                      <span>${highlightScriptureText(s)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            ${item.salute ? `
+              <div class="bg-bronzeBg/60 rounded-xl p-3.5 border border-bronze/30">
+                <div class="text-xs font-bold text-vermilion mb-1">【祝賀禮與鐘鼓】</div>
+                <p class="tp-text text-sm sm:text-base font-bold text-ink leading-relaxed">${item.salute}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 產生指定國曆日期的完整雙軌儀軌 HTML（供首頁與月曆下方共用）
+     */
+    function buildDayRitualsHTML(isoDateStr) {
+      const info = solarToLunar(isoDateStr);
+      const solarItems = getGregorianRitualsForDate(isoDateStr);
+      const lunarItems = RITUAL_DB[`${info.lunarMonth}-${info.lunarDay}`] || [];
+
+      if (solarItems.length === 0 && lunarItems.length === 0) {
+        return `
+          <div class="bg-white rounded-2xl p-8 text-center border border-borderWarm shadow-xs">
+            <div class="w-12 h-12 rounded-full bg-paperDark mx-auto flex items-center justify-center mb-3 text-inkMuted text-xl font-serif">靜</div>
+            <p class="font-serif text-lg font-bold text-ink mb-1">本日無農曆或國曆教節與聖華誕</p>
+            <p class="text-sm text-inkMuted">可透過上方「前一天 / 後一天」或切換至「雙曆對照月曆 / 近期預告」查詢。</p>
+          </div>
+        `;
+      }
+
+      let html = '';
+
+      if (solarItems.length > 0) {
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 px-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigoDeep"></span>
+              <span class="text-xs sm:text-sm font-bold text-indigoDeep tracking-wide">國曆儀軌（陽曆 ${info.gMonth} 月 ${info.gDay} 日）</span>
+            </div>
+            ${renderRitualCards(solarItems, 'gregorian')}
+          </div>
+        `;
+      }
+
+      if (lunarItems.length > 0) {
+        html += `
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 px-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-vermilion"></span>
+              <span class="text-xs sm:text-sm font-bold text-vermilion tracking-wide">農曆儀軌（${info.lunarMonthName}${info.lunarDayName}）</span>
+            </div>
+            ${renderRitualCards(lunarItems, 'lunar')}
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    // =========================================================================
+    // 6. 分頁 1：今日 / 雙向直查渲染與聯動
+    // =========================================================================
+
+    function populateLunarMonthOptions(lunarYear, selectedMonth, selectedIsLeap) {
+      const map = buildYearCalendarMap(lunarYear);
+      const sel = document.getElementById('lunarMonthSelect');
+      let optionsHtml = '';
+      for (let m = 1; m <= 12; m++) {
+        optionsHtml += `<option value="${m}-0">${LUNAR_MONTH_NAMES[m]}</option>`;
+        if (map.leapMonth === m) {
+          optionsHtml += `<option value="${m}-1">閏${LUNAR_MONTH_NAMES[m]}</option>`;
+        }
+      }
+      sel.innerHTML = optionsHtml;
+      sel.value = `${selectedMonth}-${selectedIsLeap ? 1 : 0}`;
+    }
+
+    function renderTodayView() {
+      const info = solarToLunar(state.currentISO);
+      const solarItems = getGregorianRitualsForDate(state.currentISO);
+      const lunarItems = RITUAL_DB[`${info.lunarMonth}-${info.lunarDay}`] || [];
+      const isToday = state.currentISO === state.todayISO;
+      const isDual = solarItems.length > 0 && lunarItems.length > 0;
+
+      // 同步國曆與農曆選擇器
+      document.getElementById('gregorianPicker').value = state.currentISO;
+      const lySel = document.getElementById('lunarYearSelect');
+      if (info.lunarYear >= 2020 && info.lunarYear <= 2035) {
+        lySel.value = String(info.lunarYear);
+      }
+      populateLunarMonthOptions(info.lunarYear, info.lunarMonth, info.isLeap);
+      document.getElementById('lunarDaySelect').value = String(info.lunarDay);
+
+      // 更新標題與徽章
+      document.getElementById('badgeToday').classList.toggle('hidden', !isToday);
+      document.getElementById('badgeDualCelebration').classList.toggle('hidden', !isDual);
+      document.getElementById('gregorianDisplay').textContent = `國曆 ${info.gYear} 年 ${info.gMonth} 月 ${info.gDay} 日（星期${info.weekday}）`;
+      document.getElementById('lunarGanzhi').textContent = info.ganzhiYear ? `農曆 ${info.ganzhiYear}` : '農曆';
+      document.getElementById('lunarDisplay').textContent = `${info.lunarMonthName}${info.lunarDayName}`;
+      document.getElementById('lunarMonthSizeBadge').textContent = info.isSmallMonth ? '小月（29日）' : '大月（30日）';
+      document.getElementById('leapMonthBanner').classList.toggle('hidden', !info.isLeap);
+
+      // 小月查詢三十的回退提醒
+      const fbBanner = document.getElementById('lunar30FallbackBanner');
+      if (state.lunar30FallbackMsg) {
+        document.getElementById('lunar30FallbackText').textContent = state.lunar30FallbackMsg;
+        fbBanner.classList.remove('hidden');
+      } else {
+        fbBanner.classList.add('hidden');
+      }
+
+      // 渲染雙軌儀軌
+      document.getElementById('todayRitualContainer').innerHTML = buildDayRitualsHTML(state.currentISO);
+
+      // 農曆小月廿九日提示（本月無三十日，附上三十日儀軌）
+      const smallMonthContainer = document.getElementById('smallMonthContainer');
+      const day30Items = RITUAL_DB[`${info.lunarMonth}-30`] || [];
+      const showSmallMonth30 = info.lunarDay === 29 && info.isSmallMonth && day30Items.length > 0;
+
+      if (showSmallMonth30) {
+        smallMonthContainer.classList.remove('hidden');
+        smallMonthContainer.innerHTML = `
+          <div class="bg-bronzeBg rounded-2xl p-4 border-2 border-bronze/50 space-y-3">
+            <div class="flex items-start gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-bronze text-white text-xs font-bold shrink-0 mt-0.5">小月提示</span>
+              <p class="text-sm font-bold text-ink leading-relaxed">
+                本月為農曆小月（無三十日，明日即為下月初一）。以下一併列出「${info.lunarMonthName}三十」之聖華誕儀軌供司儀參考：
+              </p>
+            </div>
+            <div class="space-y-3">
+              ${renderRitualCards(day30Items, 'lunar')}
+            </div>
+          </div>
+        `;
+      } else {
+        smallMonthContainer.classList.add('hidden');
+        smallMonthContainer.innerHTML = '';
+      }
+
+      const hasAny = solarItems.length > 0 || lunarItems.length > 0 || showSmallMonth30;
+      document.getElementById('ritualToolbar').classList.toggle('hidden', !hasAny);
+    }
+
+    function onGregorianPickerChange(val) {
+      if (!val) return;
+      state.lunar30FallbackMsg = '';
+      state.currentISO = val;
+      renderTodayView();
+    }
+
+    function shiftDate(delta) {
+      state.lunar30FallbackMsg = '';
+      state.currentISO = addDaysISO(state.currentISO, delta);
+      renderTodayView();
+    }
+
+    function goToToday() {
+      state.lunar30FallbackMsg = '';
+      state.todayISO = getTaipeiTodayISO();
+      state.currentISO = state.todayISO;
+      renderTodayView();
+      showToast('已回到台灣時間今日');
+    }
+
+    function onLunarYearSelectChange() {
+      const ly = parseInt(document.getElementById('lunarYearSelect').value, 10);
+      const [m] = document.getElementById('lunarMonthSelect').value.split('-').map(Number);
+      populateLunarMonthOptions(ly, m, false);
+      onLunarSelectChange();
+    }
+
+    function onLunarSelectChange() {
+      const ly = parseInt(document.getElementById('lunarYearSelect').value, 10);
+      const [lm, leapFlag] = document.getElementById('lunarMonthSelect').value.split('-').map(Number);
+      const ld = parseInt(document.getElementById('lunarDaySelect').value, 10);
+      const isLeap = leapFlag === 1;
+
+      const res = lunarToSolar(ly, lm, ld, isLeap);
+      if (res.iso) {
+        state.currentISO = res.iso;
+        if (res.isSmallMonthFallback) {
+          state.lunar30FallbackMsg = `${ly} 年農曆${isLeap ? '閏' : ''}${LUNAR_MONTH_NAMES[lm]}為小月（僅 29 日、無三十），已自動對應至廿九日（國曆 ${res.iso}），下方同步附上三十日儀軌供參。`;
+        } else {
+          state.lunar30FallbackMsg = '';
+        }
+        renderTodayView();
+      } else {
+        showToast('查無該農曆日期對應的國曆');
+      }
+    }
+
+    function jumpToDate(iso) {
+      state.lunar30FallbackMsg = '';
+      state.currentISO = iso;
+      switchTab('today');
+      renderTodayView();
+    }
+
+    // =========================================================================
+    // 7. 分頁 2：雙曆對照月曆
+    // =========================================================================
+
+    function renderCalendarView() {
+      const year = state.calYear;
+      const month = state.calMonth;
+      document.getElementById('calendarHeaderLabel').textContent = `${year} 年 ${month} 月`;
+
+      const firstISO = `${year}-${String(month).padStart(2, '0')}-01`;
+      const firstNoon = toTaipeiNoonDate(firstISO);
+      const startDow = firstNoon.getUTCDay();
+      const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+
+      let gridHtml = '';
+      for (let i = 0; i < startDow; i++) {
+        gridHtml += `<div class="h-16 sm:h-20 rounded-xl bg-paper/40"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const info = solarToLunar(iso);
+        const hasLunar = (RITUAL_DB[`${info.lunarMonth}-${info.lunarDay}`] || []).length > 0;
+        const hasSolar = getGregorianRitualsForDate(iso).length > 0;
+        const isDual = hasLunar && hasSolar;
+        const isToday = iso === state.todayISO;
+        const isSelected = iso === state.calSelectedISO;
+
+        const lunarShort = info.lunarDay === 1 ? info.lunarMonthName : info.lunarDayName;
+
+        let borderClass = 'border-borderWarm/80 bg-white hover:bg-paper';
+        if (isSelected) {
+          borderClass = 'border-2 border-vermilion bg-vermilionBg/50 shadow-xs';
+        } else if (isToday) {
+          borderClass = 'border-2 border-bronze bg-bronzeBg/50';
+        }
+
+        let markerHtml = '';
+        if (isDual) {
+          markerHtml = `<span class="text-[10px] font-black text-purple-700 leading-none">✦雙慶</span>`;
+        } else if (hasLunar) {
+          markerHtml = `<span class="w-2 h-2 rounded-full bg-vermilion inline-block"></span>`;
+        } else if (hasSolar) {
+          markerHtml = `<span class="w-2 h-2 rounded-full bg-indigoDeep inline-block"></span>`;
+        }
+
+        gridHtml += `
+          <button
+            onclick="selectCalendarDay('${iso}')"
+            class="h-16 sm:h-20 p-1 sm:p-1.5 rounded-xl border ${borderClass} flex flex-col items-center justify-between transition-all active:scale-95"
+          >
+            <div class="w-full flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-bold ${isToday ? 'text-vermilion' : 'text-ink'}">${d}</span>
+              ${isToday ? '<span class="text-[9px] px-1 rounded bg-vermilion text-white font-bold">今</span>' : ''}
+            </div>
+            <div class="text-[10px] sm:text-xs ${info.lunarDay === 1 ? 'font-bold text-vermilion' : 'text-inkMuted'} truncate max-w-full">${lunarShort}</div>
+            <div class="h-3 flex items-center justify-center">${markerHtml}</div>
+          </button>
+        `;
+      }
+
+      document.getElementById('calendarGrid').innerHTML = gridHtml;
+      renderCalendarSelectedDetail();
+    }
+
+    function selectCalendarDay(iso) {
+      state.calSelectedISO = iso;
+      renderCalendarView();
+    }
+
+    function renderCalendarSelectedDetail() {
+      const iso = state.calSelectedISO;
+      const info = solarToLunar(iso);
+      const container = document.getElementById('calendarSelectedDetail');
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-4 border border-borderWarm shadow-sm flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-indigoDeep">國曆 ${info.gYear} 年 ${info.gMonth} 月 ${info.gDay} 日（星期${info.weekday}）</div>
+            <div class="font-serif text-lg sm:text-xl font-black text-vermilion">農曆 ${info.fullLunarText}</div>
+          </div>
+          <button
+            onclick="jumpToDate('${iso}')"
+            class="px-3.5 py-2 rounded-xl bg-vermilion text-white text-xs sm:text-sm font-bold hover:bg-vermilionLight active:scale-95"
+          >前往首頁提詞 / 複製</button>
+        </div>
+        ${buildDayRitualsHTML(iso)}
+      `;
+    }
+
+    function shiftCalendarMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth < 1) {
+        state.calMonth = 12;
+        state.calYear -= 1;
+      } else if (state.calMonth > 12) {
+        state.calMonth = 1;
+        state.calYear += 1;
+      }
+      state.calSelectedISO = `${state.calYear}-${String(state.calMonth).padStart(2, '0')}-01`;
+      renderCalendarView();
+    }
+
+    function goToCurrentCalendarMonth() {
+      const [y, m] = state.todayISO.split('-').map(Number);
+      state.calYear = y;
+      state.calMonth = m;
+      state.calSelectedISO = state.todayISO;
+      renderCalendarView();
+    }
+
+    // =========================================================================
+    // 8. 分頁 3：近期預告（14天 / 30天可切換）
+    // =========================================================================
+
+    function setUpcomingDays(days) {
+      state.upcomingDays = days;
+      renderUpcomingView();
+    }
+
+    function renderUpcomingView() {
+      const btn14 = document.getElementById('btnUpcoming14');
+      const btn30 = document.getElementById('btnUpcoming30');
+      btn14.className = `px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${state.upcomingDays === 14 ? 'bg-vermilion text-white shadow-xs' : 'text-inkMuted hover:text-ink'}`;
+      btn30.className = `px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all ${state.upcomingDays === 30 ? 'bg-vermilion text-white shadow-xs' : 'text-inkMuted hover:text-ink'}`;
+
+      const container = document.getElementById('upcomingList');
+      const results = [];
+
+      for (let offset = 0; offset <= state.upcomingDays; offset++) {
+        const iso = addDaysISO(state.todayISO, offset);
+        const info = solarToLunar(iso);
+        const solarItems = getGregorianRitualsForDate(iso);
+        let lunarItems = [...(RITUAL_DB[`${info.lunarMonth}-${info.lunarDay}`] || [])];
+
+        let hasSmallMonth30 = false;
+        if (info.lunarDay === 29 && info.isSmallMonth) {
+          const day30 = RITUAL_DB[`${info.lunarMonth}-30`] || [];
+          if (day30.length > 0) {
+            lunarItems = [...lunarItems, ...day30];
+            hasSmallMonth30 = true;
+          }
+        }
+
+        if (solarItems.length > 0 || lunarItems.length > 0) {
+          results.push({ offset, iso, info, solarItems, lunarItems, hasSmallMonth30 });
+        }
+      }
+
+      if (results.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-borderWarm text-inkMuted">未來 ${state.upcomingDays} 天內暫無農曆或國曆教節與聖華誕。</div>`;
+        return;
+      }
+
+      container.innerHTML = results.map(r => {
+        const isDual = r.solarItems.length > 0 && r.lunarItems.length > 0;
+        const dayBadge = r.offset === 0
+          ? '<span class="px-2.5 py-0.5 rounded-lg bg-vermilion text-white text-xs font-bold">今天</span>'
+          : r.offset === 1
+            ? '<span class="px-2.5 py-0.5 rounded-lg bg-bronze text-white text-xs font-bold">明天</span>'
+            : `<span class="px-2.5 py-0.5 rounded-lg bg-paperDark text-ink text-xs font-bold">${r.offset} 天後</span>`;
+
+        const catBadge = isDual
+          ? '<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-vermilion to-indigoDeep text-white text-[11px] font-bold">✨ 雙慶</span>'
+          : r.solarItems.length > 0
+            ? '<span class="px-2 py-0.5 rounded-lg bg-indigoDeep text-white text-[11px] font-bold">國曆</span>'
+            : '<span class="px-2 py-0.5 rounded-lg bg-vermilionBg text-vermilion border border-vermilion/25 text-[11px] font-bold">農曆</span>';
+
+        const lines = [
+          ...r.solarItems.map(it => `<div class="${it.type === 'solar_solstice' ? 'text-red-700 font-black' : 'text-indigoDeep font-bold'} text-sm sm:text-base leading-snug">【國曆】${it.title}</div>`),
+          ...r.lunarItems.map(it => `<div class="${it.type === 'festival' ? 'text-vermilion font-bold' : 'text-ink font-medium'} text-sm sm:text-base leading-snug">【農曆】${it.title}</div>`)
+        ].join('');
+
+        return `
+          <button
+            onclick="jumpToDate('${r.iso}')"
+            class="w-full text-left bg-white hover:bg-vermilionBg/35 active:scale-[0.99] transition-all rounded-2xl p-4 border border-borderWarm shadow-xs space-y-2"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${dayBadge}
+                ${catBadge}
+                <span class="font-serif font-bold text-vermilion text-base">${r.info.lunarMonthName}${r.info.lunarDayName}</span>
+                ${r.hasSmallMonth30 ? '<span class="text-[11px] px-1.5 py-0.5 rounded bg-bronzeBg text-bronze font-bold">含小月三十</span>' : ''}
+              </div>
+              <span class="text-xs sm:text-sm font-bold text-indigoDeep">${r.info.gYear}/${r.info.gMonth}/${r.info.gDay}（週${r.info.weekday}）</span>
+            </div>
+            <div class="space-y-1.5 pt-1.5 border-t border-borderWarm/60">${lines}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. 分頁 4：農曆總表（含國曆對應與同日國曆交叉標註）
+    // =========================================================================
+
+    function renderMonthFilterBar() {
+      const bar = document.getElementById('monthFilterBar');
+      const months = [{ val: 0, label: '全部月份' }];
+      for (let m = 1; m <= 12; m++) months.push({ val: m, label: LUNAR_MONTH_NAMES[m] });
+
+      bar.innerHTML = months.map(item => {
+        const active = state.selectedLunarMonthFilter === item.val;
+        return `
+          <button
+            onclick="selectLunarMonthFilter(${item.val})"
+            class="shrink-0 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${active ? 'bg-vermilion text-white shadow-xs' : 'bg-paper text-inkMuted hover:bg-paperDark'}"
+          >${item.label}</button>
+        `;
+      }).join('');
+    }
+
+    function selectLunarMonthFilter(m) {
+      state.selectedLunarMonthFilter = m;
+      renderMonthFilterBar();
+      renderLunarTableView();
+    }
+
+    function onLunarTableYearChange(val) {
+      state.lunarTableYear = parseInt(val, 10);
+      renderLunarTableView();
+    }
+
+    function renderLunarTableView() {
+      const year = state.lunarTableYear;
+      const listEl = document.getElementById('lunarTableList');
+      const summaryEl = document.getElementById('lunarTableSummary');
+      const entries = [];
+
+      for (let m = 1; m <= 12; m++) {
+        if (state.selectedLunarMonthFilter !== 0 && state.selectedLunarMonthFilter !== m) continue;
+        for (let d = 1; d <= 30; d++) {
+          const items = RITUAL_DB[`${m}-${d}`];
+          if (!items || items.length === 0) continue;
+          const mapped = lunarToSolar(year, m, d, false);
+          const solarInfo = mapped.iso ? solarToLunar(mapped.iso) : null;
+          const sameDaySolar = mapped.iso ? getGregorianRitualsForDate(mapped.iso) : [];
+          entries.push({ m, d, items, mapped, solarInfo, sameDaySolar });
+        }
+      }
+
+      summaryEl.textContent = `${year} 年農曆對照・共 ${entries.length} 個慶典日期（點擊任一列即可跳轉該日完整儀軌）`;
+
+      listEl.innerHTML = entries.map(e => {
+        const solarBadge = e.mapped.isSmallMonthFallback
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-xs font-bold">今年小月無三十（廿九對應 ${e.solarInfo.gMonth}/${e.solarInfo.gDay} 週${e.solarInfo.weekday}）</span>`
+          : e.solarInfo
+            ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigoBg text-indigoDeep text-xs font-bold">國曆 ${e.solarInfo.gYear}/${String(e.solarInfo.gMonth).padStart(2, '0')}/${String(e.solarInfo.gDay).padStart(2, '0')}（週${e.solarInfo.weekday}）</span>`
+            : '';
+
+        const crossBadge = e.sameDaySolar.length > 0
+          ? `<div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">🔗 同日國曆：${e.sameDaySolar.map(s => s.title).join('、')}</div>`
+          : '';
+
+        const titlesHtml = e.items.map(it => {
+          const badge = it.type === 'festival'
+            ? '<span class="inline-block px-1.5 py-0.5 rounded bg-vermilion text-white text-[11px] font-bold mr-1.5">教節</span>'
+            : it.type === 'assembly'
+              ? '<span class="inline-block px-1.5 py-0.5 rounded bg-bronze text-white text-[11px] font-bold mr-1.5">結會</span>'
+              : '';
+          return `<div class="text-sm sm:text-base text-ink leading-relaxed">${badge}<span class="${it.type === 'festival' ? 'font-bold text-vermilion' : 'font-medium'}">${it.title}</span></div>`;
+        }).join('');
+
+        return `
+          <button
+            onclick="jumpToDate('${e.mapped.iso}')"
+            class="w-full text-left bg-white hover:bg-vermilionBg/35 active:scale-[0.99] transition-all rounded-2xl p-3.5 sm:p-4 border border-borderWarm shadow-xs flex items-start gap-3"
+          >
+            <div class="shrink-0 w-16 py-1.5 rounded-xl bg-vermilionBg border border-vermilion/25 text-center">
+              <div class="text-[11px] font-bold text-bronze">${LUNAR_MONTH_NAMES[e.m]}</div>
+              <div class="font-serif text-base font-black text-vermilion">${LUNAR_DAY_NAMES[e.d]}</div>
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">${solarBadge}</div>
+              ${titlesHtml}
+              ${crossBadge}
+            </div>
+            <span class="shrink-0 text-inkMuted/60 self-center text-lg">›</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. 分頁 5：國曆總表（含農曆對應與同日農曆交叉標註）
+    // =========================================================================
+
+    function onSolarTableYearChange(val) {
+      state.solarTableYear = parseInt(val, 10);
+      renderSolarTableView();
+    }
+
+    function renderSolarTableView() {
+      const year = state.solarTableYear;
+      const list = getGregorianAnnualList(year);
+      const container = document.getElementById('solarTableList');
+
+      container.innerHTML = list.map(it => {
+        const lunarInfo = solarToLunar(it.iso);
+        const sameDayLunar = RITUAL_DB[`${lunarInfo.lunarMonth}-${lunarInfo.lunarDay}`] || [];
+        const isSolstice = it.type === 'solar_solstice';
+        const isFest = it.type === 'solar_festival';
+
+        const crossBadge = sameDayLunar.length > 0
+          ? `<div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-100 text-purple-900 text-xs font-bold">🔗 同日農曆：${sameDayLunar.map(l => l.title).join('、')}</div>`
+          : '';
+
+        return `
+          <button
+            onclick="jumpToDate('${it.iso}')"
+            class="w-full text-left ${isSolstice ? 'bg-amber-50 border-2 border-amber-500' : 'bg-white border border-borderWarm'} hover:bg-indigoBg/40 active:scale-[0.99] transition-all rounded-2xl p-4 shadow-xs flex items-start gap-3"
+          >
+            <div class="shrink-0 w-16 py-1.5 rounded-xl ${isSolstice ? 'bg-red-700 text-white' : isFest ? 'bg-indigoDeep text-white' : 'bg-indigoLight text-white'} text-center">
+              <div class="text-[10px] font-bold opacity-90">國曆</div>
+              <div class="font-serif text-base font-black">${it.shortDate}</div>
+            </div>
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold ${isSolstice ? 'text-red-700' : 'text-indigoDeep'}">${it.dateLabel}（週${lunarInfo.weekday}）</span>
+                <span class="px-2 py-0.5 rounded-md bg-vermilionBg text-vermilion border border-vermilion/25 text-xs font-bold">對應農曆 ${lunarInfo.lunarMonthName}${lunarInfo.lunarDayName}</span>
+                ${it.riteBadge ? `<span class="text-[11px] px-1.5 py-0.5 rounded bg-bronzeBg text-bronze font-bold">${it.riteBadge}</span>` : ''}
+              </div>
+              <div class="font-serif text-base sm:text-lg font-bold ${isSolstice ? 'text-vermilion' : 'text-ink'} leading-snug">${it.title}</div>
+              ${it.scriptures && it.scriptures.length > 0 ? `<div class="text-xs sm:text-sm text-inkMuted">${it.scriptures[0]}</div>` : ''}
+              ${it.note ? `<div class="text-xs font-bold text-red-700">${it.note}</div>` : ''}
+              ${crossBadge}
+            </div>
+            <span class="shrink-0 text-inkMuted/60 self-center text-lg">›</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 11. 全站即時全文檢索（同時搜尋農曆與國曆並顯示雙向對應日期）
+    // =========================================================================
+
+    function toggleGlobalSearch(forceState) {
+      const panel = document.getElementById('globalSearchPanel');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldOpen);
+      if (shouldOpen) {
+        document.getElementById('globalSearchInput').focus();
+        renderGlobalSearch();
+      }
+    }
+
+    function clearGlobalSearch() {
+      document.getElementById('globalSearchInput').value = '';
+      renderGlobalSearch();
+    }
+
+    function renderGlobalSearch() {
+      const q = document.getElementById('globalSearchInput').value.trim().toLowerCase();
+      document.getElementById('btnClearGlobalSearch').classList.toggle('hidden', !q);
+      const year = parseInt(document.getElementById('searchYearSelect').value, 10);
+      const summaryEl = document.getElementById('globalSearchSummary');
+      const resultsEl = document.getElementById('globalSearchResults');
+
+      if (!q) {
+        summaryEl.textContent = `請輸入關鍵字，將同時檢索 ${year} 年全部農曆與國曆慶典。`;
+        resultsEl.innerHTML = '';
+        return;
+      }
+
+      const matches = [];
+
+      // 1. 搜尋國曆
+      getGregorianAnnualList(year).forEach(it => {
+        const text = `${it.dateLabel} ${it.title} ${(it.scriptures || []).join(' ')} ${it.salute || ''} ${it.note || ''}`.toLowerCase();
+        if (text.includes(q)) {
+          const lInfo = solarToLunar(it.iso);
+          matches.push({
+            iso: it.iso,
+            badge: '國曆',
+            badgeClass: 'bg-indigoDeep text-white',
+            dateText: `國曆 ${it.shortDate}（週${lInfo.weekday}）⇄ 農曆 ${lInfo.lunarMonthName}${lInfo.lunarDayName}`,
+            title: it.title
+          });
+        }
+      });
+
+      // 2. 搜尋農曆
+      for (let m = 1; m <= 12; m++) {
+        for (let d = 1; d <= 30; d++) {
+          const items = RITUAL_DB[`${m}-${d}`];
+          if (!items) continue;
+          const text = (
+            `${LUNAR_MONTH_NAMES[m]}${LUNAR_DAY_NAMES[d]} ` +
+            items.map(it => `${it.title} ${(it.scriptures || []).join(' ')} ${it.salute || ''} ${it.note || ''}`).join(' ')
+          ).toLowerCase();
+          if (text.includes(q)) {
+            const mapped = lunarToSolar(year, m, d, false);
+            const sInfo = mapped.iso ? solarToLunar(mapped.iso) : null;
+            matches.push({
+              iso: mapped.iso,
+              badge: '農曆',
+              badgeClass: 'bg-vermilion text-white',
+              dateText: `農曆 ${LUNAR_MONTH_NAMES[m]}${LUNAR_DAY_NAMES[d]} ⇄ 國曆 ${sInfo ? `${sInfo.gYear}/${sInfo.gMonth}/${sInfo.gDay}（週${sInfo.weekday}）` : ''}`,
+              title: items.map(it => it.title).join(' ／ ')
+            });
+          }
+        }
+      }
+
+      summaryEl.textContent = `共找到 ${matches.length} 筆符合「${q}」的結果（點擊直接跳轉該日儀軌）`;
+
+      if (matches.length === 0) {
+        resultsEl.innerHTML = `<div class="p-4 text-center text-sm text-inkMuted bg-paper rounded-xl">查無相符資料，請嘗試其他關鍵字。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = matches.map(m => `
+        <button
+          onclick="jumpToDate('${m.iso}'); toggleGlobalSearch(false);"
+          class="w-full text-left p-3 rounded-xl bg-paper hover:bg-vermilionBg/50 border border-borderWarm transition-all flex items-start gap-2.5"
+        >
+          <span class="shrink-0 px-2 py-0.5 rounded text-[11px] font-bold ${m.badgeClass} mt-0.5">${m.badge}</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-bronze">${m.dateText}</div>
+            <div class="text-sm font-bold text-ink truncate">${m.title}</div>
+          </div>
+          <span class="text-inkMuted self-center">›</span>
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 12. 分頁切換、提詞模式、一鍵複製、Toast
+    // =========================================================================
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['today', 'calendar', 'upcoming', 'lunarTable', 'solarTable'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.tab-btn-desktop').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `tab-btn-desktop flex-1 py-2 px-2 rounded-lg text-sm font-bold transition-all ${
+          active ? 'bg-paper text-vermilion shadow-xs' : 'text-paper/85 hover:bg-paper/10'
+        }`;
+      });
+
+      document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = `tab-btn-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-bold transition-colors ${
+          active ? 'text-vermilion bg-vermilionBg/50' : 'text-inkMuted'
+        }`;
+      });
+
+      if (tabName === 'calendar') renderCalendarView();
+      if (tabName === 'upcoming') renderUpcomingView();
+      if (tabName === 'lunarTable') renderLunarTableView();
+      if (tabName === 'solarTable') renderSolarTableView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTeleprompter() {
+      state.teleprompter = !state.teleprompter;
+      document.body.classList.toggle('teleprompter-mode', state.teleprompter);
+      const btn = document.getElementById('btnTeleprompter');
+      const label = document.getElementById('tpBtnLabel');
+      if (state.teleprompter) {
+        btn.classList.remove('bg-paper/10', 'text-paper');
+        btn.classList.add('bg-bronzeLight', 'text-ink', 'font-bold');
+        label.textContent = '退出大字';
+        showToast('已開啟司儀大字提詞模式');
+      } else {
+        btn.classList.add('bg-paper/10', 'text-paper');
+        btn.classList.remove('bg-bronzeLight', 'text-ink', 'font-bold');
+        label.textContent = '大字提詞';
+        showToast('已切回標準檢視模式');
+      }
+    }
+
+    function copyCurrentScript() {
+      const info = solarToLunar(state.currentISO);
+      const solarItems = getGregorianRitualsForDate(state.currentISO);
+      const lunarItems = RITUAL_DB[`${info.lunarMonth}-${info.lunarDay}`] || [];
+      const day30Items = (info.lunarDay === 29 && info.isSmallMonth) ? (RITUAL_DB[`${info.lunarMonth}-30`] || []) : [];
+
+      const header = `【國曆 ${info.gYear}/${info.gMonth}/${info.gDay}（週${info.weekday}）｜農曆 ${info.fullLunarText}】\n`;
+
+      const formatList = (arr) => arr.map(it => {
+        const lines = [it.title];
+        if (it.note) lines.push(it.note);
+        if (it.scriptures && it.scriptures.length > 0) {
+          lines.push(...it.scriptures);
+        }
+        if (it.salute) lines.push(it.salute);
+        return lines.join('\n');
+      }).join('\n\n');
+
+      const sections = [];
+      if (solarItems.length > 0) sections.push('【國曆教節・壽誕】\n' + formatList(solarItems));
+      if (lunarItems.length > 0) sections.push('【農曆教節・聖華誕】\n' + formatList(lunarItems));
+      if (day30Items.length > 0) sections.push('--- 本月為農曆小月（無三十日），以下附三十日儀軌參考 ---\n' + formatList(day30Items));
+
+      const fullText = header + '\n' + sections.join('\n\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = fullText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('已複製當日完整司儀稿');
+      } catch (e) {
+        showToast('複製失敗，請手動選取文字');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 13. 初始化
+    // =========================================================================
+    function initAllSelectors() {
+      // 農曆直查年份 (2020 - 2035)
+      const lySel = document.getElementById('lunarYearSelect');
+      let lyHtml = '';
+      for (let y = 2020; y <= 2035; y++) {
+        lyHtml += `<option value="${y}">${y} 年</option>`;
+      }
+      lySel.innerHTML = lyHtml;
+
+      // 農曆日期 (初一 - 三十)
+      const ldSel = document.getElementById('lunarDaySelect');
+      ldSel.innerHTML = LUNAR_DAY_NAMES.slice(1).map((name, idx) => `<option value="${idx + 1}">${name}</option>`).join('');
+
+      // 總表與檢索年份 (2024 - 2030)
+      const tableYearsHtml = [2024, 2025, 2026, 2027, 2028, 2029, 2030]
+        .map(y => `<option value="${y}" ${y === todayYearInit ? 'selected' : ''}>${y} 年</option>`)
+        .join('');
+      document.getElementById('lunarTableYearSelect').innerHTML = tableYearsHtml;
+      document.getElementById('solarTableYearSelect').innerHTML = tableYearsHtml;
+      document.getElementById('searchYearSelect').innerHTML = tableYearsHtml;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initAllSelectors();
+      renderMonthFilterBar();
+      switchTab('today');
+      renderTodayView();
+      initPwaInstallSupport();
+    });
+
+    // =========================================================================
+    // 14. PWA 安裝按鈕與離線 Service Worker 支援
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    function isStandalonePwa() {
+      return (
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function updateInstallButtonVisibility() {
+      const btn = document.getElementById('btnInstallPwa');
+      if (!btn) return;
+      if (isStandalonePwa()) {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function initPwaInstallSupport() {
+      updateInstallButtonVisibility();
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallButtonVisibility();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        const btn = document.getElementById('btnInstallPwa');
+        if (btn) btn.classList.add('hidden');
+        showToast('已成功安裝到手機桌面！');
+      });
+    }
+
+    async function handleInstallPwaClick() {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            deferredInstallPrompt = null;
+          }
+          return;
+        } catch (err) {
+          // 若原生提示無法觸發，改顯示教學視窗
+        }
+      }
+      openPwaInstallModal();
+    }
+
+    function openPwaInstallModal() {
+      const modal = document.getElementById('pwaInstallModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePwaInstallModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('pwaInstallModal');
+      if (modal) modal.classList.add('hidden');
+    }
+  </script>
+
+  <!-- Service Worker 離線快取註冊（安全處理預覽環境失敗不干擾使用者） -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {
+          // 預覽環境或非 HTTPS 下略過，不顯示錯誤干擾使用者
+        });
+      });
+    }
+  </script>
+</body>
+</html>
